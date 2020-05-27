@@ -1,32 +1,29 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import {
-  View,
-  StyleSheet,
-  Text,
-  StatusBar,
-  TouchableWithoutFeedback,
-  Keyboard,
-  Alert,
-  SafeAreaView,
-} from 'react-native';
-import { Title, Button, TextInput } from 'react-native-paper';
+import { View, StyleSheet, Alert } from 'react-native';
+
 import auth from '@react-native-firebase/auth';
 import { Field, reduxForm } from 'redux-form';
+import {
+  ScreenWrapper,
+  Title,
+  Tagline,
+  Headline,
+  Button,
+  TextInput,
+} from '../components';
 
 import { otpConfirm } from '../actions/authActions';
 
 import translate from '../locales/translate';
 import useForceUpdate from '../hooks/useForceUpdate';
 
-const styles = StyleSheet.create({});
-
-/* Just for testing, make it a component */
-const CustomField = ({ input: { value, onChange }, ...props }) => (
-  <TextInput value={value} onChange={onChange} {...props} />
-);
+import LoginIllustration from '../../assets/illustrations/LoginIllustration.svg';
+import useScreenDimensions from '../hooks/useScreenDimensions';
 
 const Login = (props) => {
+  const { width } = useScreenDimensions();
+
   const forceUpdate = useForceUpdate();
   const [phoneNumber, setPhoneNumber] = useState('+916969420420');
 
@@ -61,54 +58,37 @@ const Login = (props) => {
   const { handleSubmit, submitting } = props;
 
   return (
-    <SafeAreaView
-      style={{
-        flex: 1,
-        marginTop: 16,
-        marginHorizontal: 16,
-      }}>
-      <StatusBar animated backgroundColor="#FFFFFF" barStyle="dark-content" />
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View style={{ flex: 1 }}>
-          <Title>Login</Title>
+    <ScreenWrapper>
+      <View
+        style={{
+          justifyContent: 'space-between',
+          flexGrow: 1,
+        }}>
+        <View style={{ paddingHorizontal: 8 }}>
+          <Title>{translate('app.name')}</Title>
+          <Tagline>{translate('app.tagLine')}</Tagline>
+        </View>
+        <View style={{ paddingVertical: 12 }}>
+          <LoginIllustration width={width - 32} />
+        </View>
+        <View>
+          <Headline>{translate('login.phoneNumberLabel')}</Headline>
           <TextInput
-            label="Phone Number"
+            placeholder={translate('login.phoneNumberPlaceholder')}
             value={phoneNumber}
             onChangeText={setPhoneNumber}
             textContentType="telephoneNumber"
             keyboardType="phone-pad"
-            style={{ marginVertical: 16, height: 56 }}
+            autoCompleteType="tel"
+            maxLength={13}
+            returnKeyType="done"
           />
-          <Button mode="contained" onPress={sendOTP}>
-            Next
+          <Button onPress={sendOTP} mode="contained">
+            {translate('login.continueButtonText')}
           </Button>
-          <Field
-            name="otp"
-            label="Enter OTP"
-            textContentType="oneTimeCode"
-            keyboardType="number-pad"
-            style={{ marginVertical: 16, height: 56 }}
-            component={CustomField}
-          />
-          <Button
-            mode="contained"
-            disabled={!confirm}
-            loading={submitting}
-            onPress={handleSubmit(confirmOTP)}>
-            {translate('login.buttonText')}
-          </Button>
-          <Button
-            mode="contained"
-            style={{ marginVertical: 16 }}
-            onPress={() => props.navigation.navigate('Home')}>
-            Test
-          </Button>
-          <Text style={{ marginBottom: 16, fontFamily: 'NotoSans-Bold' }}>
-            {translate('login.phone')}
-          </Text>
         </View>
-      </TouchableWithoutFeedback>
-    </SafeAreaView>
+      </View>
+    </ScreenWrapper>
   );
 };
 
