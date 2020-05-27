@@ -1,9 +1,11 @@
 {
+  "app": {
+    "name": "Teledermatology",
+    "tagLine": "Skin doctors right on your phone."
+  },
   "login": {
-    "title": "Teledermatology",
-    "tagLine": "Skin doctors right on your phone.",
-    "phone": "Your Phone Number",
-    "phoneLabel": "Phone Number",
-    "buttonText": "Continue"
+    "phoneNumberLabel": "Your Phone Number",
+    "phoneNumberPlaceholder": "Phone Number",
+    "continueButtonText": "Continue"
   }
 }
