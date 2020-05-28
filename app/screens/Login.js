@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import { View, StyleSheet, Alert } from 'react-native';
+import { View } from 'react-native';
 
 import auth from '@react-native-firebase/auth';
-import { Field, reduxForm } from 'redux-form';
 import {
   ScreenWrapper,
   Title,
@@ -13,49 +12,24 @@ import {
   TextInput,
 } from '../components';
 
-import { otpConfirm } from '../actions/authActions';
-
 import translate from '../locales/translate';
-import useForceUpdate from '../hooks/useForceUpdate';
 
 import LoginIllustration from '../../assets/illustrations/LoginIllustration.svg';
 import useScreenDimensions from '../hooks/useScreenDimensions';
 
-const Login = (props) => {
+const Login = ({ navigation }) => {
   const { width } = useScreenDimensions();
 
-  const forceUpdate = useForceUpdate();
-  const [phoneNumber, setPhoneNumber] = useState('+916969420420');
-
-  const [confirm, setConfirm] = useState(null);
-
-  useEffect(() => {
-    forceUpdate();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const [phoneNumber, setPhoneNumber] = useState('+91');
 
   const sendOTP = () => {
     auth()
       .signInWithPhoneNumber(phoneNumber)
-      .then(setConfirm)
+      .then((confirmation) => {
+        navigation.push('LoginOTP', { confirmation, phoneNumber });
+      })
       .catch((err) => alert(err));
   };
-
-  const confirmOTP = async (values, dispatch) => {
-    try {
-      const response = await confirm.confirm(values.otp);
-
-      return new Promise((resolve, reject) => {
-        dispatch(
-          otpConfirm(response.phoneNumber, response.uid, resolve, reject),
-        );
-      });
-    } catch (err) {
-      console.log(err);
-    }
-  };
-
-  const { handleSubmit, submitting } = props;
 
   return (
     <ScreenWrapper>
@@ -96,15 +70,4 @@ Login.propTypes = {
   navigation: PropTypes.objectOf(PropTypes.func),
 };
 
-export default reduxForm({
-  form: 'otpForm',
-  initialValues: {
-    otp: '123456',
-  },
-  onSubmitSuccess: (result, dispatch, props) => {
-    props.navigation.navigate(result.navigate);
-  },
-  onSubmitFail: (errors, dispatch, submitError, props) => {
-    Alert.alert('Login Error', submitError._error);
-  },
-})(Login);
+export default Login;
