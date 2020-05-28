@@ -7,5 +7,10 @@
     "phoneNumberLabel": "Your Phone Number",
     "phoneNumberPlaceholder": "Phone Number",
     "continueButtonText": "Continue"
+  },
+  "otp": {
+    "otpLabel": "Enter OTP",
+    "otpPlaceholder": "OTP",
+    "loginButtonText": "Login"
   }
 }
