@@ -18,21 +18,36 @@ import { loginStyles } from './styles';
 import useScreenDimensions from '../hooks/useScreenDimensions';
 import translate from '../locales/translate';
 
+import validate from '../helpers/validation';
+
 const Login = ({ navigation }) => {
   // Set up styling
   const { width } = useScreenDimensions();
   const styles = useMemo(loginStyles({ width }), [width]);
 
   // Set up functionality
-  const [phoneNumber, setPhoneNumber] = useState('+91');
+  const [phoneNumber, setPhoneNumber] = useState('+91 ');
+  const [submitting, setSubmitting] = useState(false);
+  const [isPhoneNumberValid, setIsPhoneNumberValid] = useState(false);
+
+  const handlePhoneNumberChange = useCallback((newPhoneNumber) => {
+    setIsPhoneNumberValid(validate('phoneNumber', newPhoneNumber));
+    setPhoneNumber(newPhoneNumber);
+  }, []);
 
   const sendOTP = useCallback(() => {
+    setSubmitting(true);
     auth()
-      .signInWithPhoneNumber(phoneNumber)
+      .signInWithPhoneNumber(phoneNumber.replace(/\s+/g, ''))
       .then((confirmation) => {
         navigation.push('LoginOTP', { confirmation, phoneNumber });
       })
-      .catch((err) => alert(err));
+      .catch((err) => {
+        alert(err);
+      })
+      .finally(() => {
+        setSubmitting(false);
+      });
   }, [phoneNumber, navigation]);
 
   // Render
@@ -52,16 +67,21 @@ const Login = ({ navigation }) => {
             <TextInput
               placeholder={translate('login.phoneNumberPlaceholder')}
               value={phoneNumber}
-              onChangeText={setPhoneNumber}
+              onChangeText={handlePhoneNumberChange}
+              disabled={submitting}
               textContentType="telephoneNumber"
               keyboardType="phone-pad"
               autoCompleteType="tel"
-              maxLength={13}
+              maxLength={25}
               returnKeyType="done"
             />
           </View>
-          <Button onPress={sendOTP} mode="contained">
-            {translate('login.continueButtonText')}
+          <Button
+            onPress={sendOTP}
+            mode="contained"
+            loading={submitting}
+            disabled={!isPhoneNumberValid || submitting}>
+            {submitting ? '' : translate('login.continueButtonText')}
           </Button>
         </View>
       </View>

@@ -19,6 +19,7 @@ import translate from '../locales/translate';
 import useScreenDimensions from '../hooks/useScreenDimensions';
 
 import { otpConfirm } from '../actions/authActions';
+import { otpValidation } from '../helpers/validation';
 
 const LoginOTP = ({
   navigation,
@@ -27,6 +28,7 @@ const LoginOTP = ({
   },
   handleSubmit,
   submitting,
+  valid,
 }) => {
   // Set up styling
   const { width } = useScreenDimensions();
@@ -70,12 +72,17 @@ const LoginOTP = ({
               placeholder={translate('otp.otpPlaceholder')}
               textContentType="oneTimeCode"
               keyboardType="number-pad"
+              validate={otpValidation}
               maxLength={6}
               returnKeyType="done"
             />
           </View>
-          <Button mode="contained" onPress={handleSubmit(confirmOTP)}>
-            {translate('otp.loginButtonText')}
+          <Button
+            onPress={handleSubmit(confirmOTP)}
+            mode="contained"
+            disabled={!valid || submitting}
+            loading={submitting}>
+            {submitting ? '' : translate('otp.loginButtonText')}
           </Button>
         </View>
       </View>
@@ -96,6 +103,7 @@ LoginOTP.propTypes = {
   }).isRequired,
   handleSubmit: PropTypes.func.isRequired,
   submitting: PropTypes.bool.isRequired,
+  valid: PropTypes.bool.isRequired,
 };
 
 export default reduxForm({
