@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
-import PropTypes from 'prop-types';
+import React, { useState, useCallback, useMemo } from 'react';
 import { View } from 'react-native';
+import PropTypes from 'prop-types';
 
 import auth from '@react-native-firebase/auth';
+
 import {
   ScreenWrapper,
   Title,
@@ -11,52 +12,54 @@ import {
   Button,
   TextInput,
 } from '../components';
+import LoginIllustration from '../../assets/illustrations/LoginIllustration.svg';
 
+import { loginStyles } from './styles';
+import useScreenDimensions from '../hooks/useScreenDimensions';
 import translate from '../locales/translate';
 
-import LoginIllustration from '../../assets/illustrations/LoginIllustration.svg';
-import useScreenDimensions from '../hooks/useScreenDimensions';
-
 const Login = ({ navigation }) => {
+  // Set up styling
   const { width } = useScreenDimensions();
+  const styles = useMemo(loginStyles({ width }), [width]);
 
+  // Set up functionality
   const [phoneNumber, setPhoneNumber] = useState('+91');
 
-  const sendOTP = () => {
+  const sendOTP = useCallback(() => {
     auth()
       .signInWithPhoneNumber(phoneNumber)
       .then((confirmation) => {
         navigation.push('LoginOTP', { confirmation, phoneNumber });
       })
       .catch((err) => alert(err));
-  };
+  }, [phoneNumber, navigation]);
 
+  // Render
   return (
     <ScreenWrapper>
-      <View
-        style={{
-          justifyContent: 'space-between',
-          flexGrow: 1,
-        }}>
-        <View style={{ paddingHorizontal: 8 }}>
+      <View style={styles.container}>
+        <View style={styles.header}>
           <Title>{translate('app.name')}</Title>
           <Tagline>{translate('app.tagLine')}</Tagline>
         </View>
-        <View style={{ paddingVertical: 12 }}>
-          <LoginIllustration width={width - 32} />
+        <View style={styles.illustrationContainer}>
+          <LoginIllustration {...styles.illustration} />
         </View>
         <View>
-          <Headline>{translate('login.phoneNumberLabel')}</Headline>
-          <TextInput
-            placeholder={translate('login.phoneNumberPlaceholder')}
-            value={phoneNumber}
-            onChangeText={setPhoneNumber}
-            textContentType="telephoneNumber"
-            keyboardType="phone-pad"
-            autoCompleteType="tel"
-            maxLength={13}
-            returnKeyType="done"
-          />
+          <View style={styles.inputGroup}>
+            <Headline>{translate('login.phoneNumberLabel')}</Headline>
+            <TextInput
+              placeholder={translate('login.phoneNumberPlaceholder')}
+              value={phoneNumber}
+              onChangeText={setPhoneNumber}
+              textContentType="telephoneNumber"
+              keyboardType="phone-pad"
+              autoCompleteType="tel"
+              maxLength={13}
+              returnKeyType="done"
+            />
+          </View>
           <Button onPress={sendOTP} mode="contained">
             {translate('login.continueButtonText')}
           </Button>
@@ -67,7 +70,9 @@ const Login = ({ navigation }) => {
 };
 
 Login.propTypes = {
-  navigation: PropTypes.objectOf(PropTypes.func),
+  navigation: PropTypes.shape({
+    navigate: PropTypes.func.isRequired,
+  }).isRequired,
 };
 
 export default Login;
