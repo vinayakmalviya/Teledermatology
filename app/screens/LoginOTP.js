@@ -1,6 +1,7 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
 import { View, Alert } from 'react-native';
+import { Snackbar } from 'react-native-paper';
 
 import { Field, reduxForm } from 'redux-form';
 
@@ -32,10 +33,17 @@ const LoginOTP = ({
 }) => {
   // Set up styling
   const { width } = useScreenDimensions();
-
   const styles = useMemo(loginStyles({ width }), [width]);
 
+  const [snackbarVisible, setSnackBarVisible] = useState(false);
+
   // Set up functionality
+  const showSnackbar = useCallback(() => setSnackBarVisible(true), []);
+  const handleSnackbarDismiss = useCallback(
+    () => setSnackBarVisible(false),
+    [],
+  );
+
   const confirmOTP = useCallback(
     async (values, dispatch) => {
       try {
@@ -46,47 +54,56 @@ const LoginOTP = ({
           navigation.navigate('Home');
         });
       } catch (err) {
-        console.log(err);
+        showSnackbar();
       }
     },
-    [confirmation, navigation],
+    [confirmation, navigation, showSnackbar],
   );
 
   // Render
   return (
-    <ScreenWrapper>
-      <View style={styles.container}>
-        <View>
-          <Title>{translate('app.name')}</Title>
-          <Tagline>{translate('app.tagLine')}</Tagline>
-        </View>
-        <View style={styles.illustrationContainer}>
-          <OTPIllustration {...styles.illustration} />
-        </View>
-        <View>
-          <View style={styles.inputGroup}>
-            <Headline>{translate('otp.otpLabel')}</Headline>
-            <Field
-              name="otp"
-              component={ReduxCompatTextInput}
-              placeholder={translate('otp.otpPlaceholder')}
-              textContentType="oneTimeCode"
-              keyboardType="number-pad"
-              validate={otpValidation}
-              maxLength={6}
-              returnKeyType="done"
-            />
+    <>
+      <ScreenWrapper>
+        <View style={styles.container}>
+          <View>
+            <Title>{translate('app.name')}</Title>
+            <Tagline>{translate('app.tagLine')}</Tagline>
           </View>
-          <Button
-            onPress={handleSubmit(confirmOTP)}
-            mode="contained"
-            disabled={!valid || submitting}
-            loading={submitting}>
-            {submitting ? '' : translate('otp.loginButtonText')}
-          </Button>
+          <View style={styles.illustrationContainer}>
+            <OTPIllustration {...styles.illustration} />
+          </View>
+          <View>
+            <View style={styles.inputGroup}>
+              <Headline>{translate('otp.otpLabel')}</Headline>
+              <Field
+                name="otp"
+                component={ReduxCompatTextInput}
+                placeholder={translate('otp.otpPlaceholder')}
+                textContentType="oneTimeCode"
+                keyboardType="number-pad"
+                validate={otpValidation}
+                maxLength={6}
+                returnKeyType="done"
+              />
+            </View>
+            <Button
+              onPress={handleSubmit(confirmOTP)}
+              mode="contained"
+              disabled={!valid || submitting}
+              loading={submitting}>
+              {submitting ? '' : translate('otp.loginButtonText')}
+            </Button>
+          </View>
         </View>
-      </View>
-    </ScreenWrapper>
+      </ScreenWrapper>
+      <Snackbar
+        theme="error"
+        visible={snackbarVisible}
+        onDismiss={handleSnackbarDismiss}
+        duration={Snackbar.DURATION_SHORT}>
+        {translate('otp.loginError')}
+      </Snackbar>
+    </>
   );
 };
 
@@ -111,10 +128,10 @@ export default reduxForm({
   initialValues: {
     otp: '',
   },
-  onSubmitSuccess: (result, _dispatch, props) => {
-    props.navigation.navigate(result.navigate);
-  },
-  onSubmitFail: (_errors, _dispatch, submitError, _props) => {
-    Alert.alert('LoginOTP Error', submitError._error);
-  },
+  //  onSubmitSuccess: (result, _dispatch, props) => {
+  //    props.navigation.navigate(result.navigate);
+  //  },
+  //  onSubmitFail: (_errors, _dispatch, submitError, _props) => {
+  //    Alert.alert('LoginOTP Error', submitError._error);
+  //  },
 })(LoginOTP);

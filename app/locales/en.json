@@ -11,6 +11,7 @@
   "otp": {
     "otpLabel": "Enter OTP",
     "otpPlaceholder": "OTP",
-    "loginButtonText": "Login"
+    "loginButtonText": "Login",
+    "loginError": "Could not log you in. Try again."
   }
 }
