@@ -1,5 +1,14 @@
 import { StyleSheet } from 'react-native';
 
+const loadingStyles = () => () =>
+  StyleSheet.create({
+    container: {
+      flexGrow: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+  });
+
 const loginStyles = ({ width }) => () =>
   StyleSheet.create({
     container: {
@@ -19,4 +28,4 @@ const loginStyles = ({ width }) => () =>
     },
   });
 
-export { loginStyles };
+export { loadingStyles, loginStyles };

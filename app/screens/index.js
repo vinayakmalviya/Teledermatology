@@ -1,5 +1,4 @@
 import React from 'react';
-import { Text } from 'react-native';
 import PropTypes from 'prop-types';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
@@ -8,6 +7,7 @@ import LoginScreen from './LoginScreen';
 import LoginOTPScreen from './LoginOTPScreen';
 import RegisterScreen from './RegisterScreen';
 import HomeScreen from './HomeScreen';
+import LoadingScreen from './LoadingScreen';
 
 const Stack = createStackNavigator();
 
@@ -18,7 +18,7 @@ const Screens = ({
 }) => (
   <NavigationContainer>
     {!appLoaded ? (
-      <Text>Loading</Text>
+      <LoadingScreen />
     ) : !userLoggedIn ? (
       <Stack.Navigator headerMode="None">
         <Stack.Screen name="LoginScreen" component={LoginScreen} />
