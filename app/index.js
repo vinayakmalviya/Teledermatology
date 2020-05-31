@@ -9,7 +9,8 @@ import { Provider } from 'react-redux';
 import * as RNLocalize from 'react-native-localize';
 import i18n from 'i18n-js';
 
-import Navigator from './config/routes';
+// import Navigator from './config/routes';
+import Screens from './screens';
 import store from './config/store';
 
 import useForceUpdate from './hooks/useForceUpdate';
@@ -95,7 +96,7 @@ const App = () => {
   return (
     <Provider store={store}>
       <PaperProvider theme={theme}>
-        <Navigator />
+        <Screens />
       </PaperProvider>
     </Provider>
   );
