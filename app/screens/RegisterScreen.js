@@ -5,7 +5,7 @@ import auth from '@react-native-firebase/auth';
 
 const styles = StyleSheet.create({});
 
-const Register = (props) => {
+const RegisterScreen = (props) => {
   useEffect(() =>
     auth().onAuthStateChanged((user) => {
       if (!user) {
@@ -37,4 +37,4 @@ const Register = (props) => {
   );
 };
 
-export default Register;
+export default RegisterScreen;

@@ -20,7 +20,7 @@ import translate from '../locales/translate';
 
 import validate from '../helpers/validation';
 
-const Login = ({ navigation }) => {
+const LoginScreen = ({ navigation }) => {
   // Set up styling
   const { width } = useScreenDimensions();
   const styles = useMemo(loginStyles({ width }), [width]);
@@ -89,10 +89,10 @@ const Login = ({ navigation }) => {
   );
 };
 
-Login.propTypes = {
+LoginScreen.propTypes = {
   navigation: PropTypes.shape({
     navigate: PropTypes.func.isRequired,
   }).isRequired,
 };
 
-export default Login;
+export default LoginScreen;

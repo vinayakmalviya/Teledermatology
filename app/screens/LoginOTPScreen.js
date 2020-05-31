@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
-import { View, Alert } from 'react-native';
+import { View } from 'react-native';
 import { Snackbar } from 'react-native-paper';
 
 import { Field, reduxForm } from 'redux-form';
@@ -22,7 +22,7 @@ import useScreenDimensions from '../hooks/useScreenDimensions';
 import { otpConfirm } from '../actions/authActions';
 import { otpValidation } from '../helpers/validation';
 
-const LoginOTP = ({
+const LoginOTPScreen = ({
   navigation,
   route: {
     params: { confirmation },
@@ -107,7 +107,7 @@ const LoginOTP = ({
   );
 };
 
-LoginOTP.propTypes = {
+LoginOTPScreen.propTypes = {
   navigation: PropTypes.shape({
     navigate: PropTypes.func.isRequired,
   }).isRequired,
@@ -128,10 +128,4 @@ export default reduxForm({
   initialValues: {
     otp: '',
   },
-  //  onSubmitSuccess: (result, _dispatch, props) => {
-  //    props.navigation.navigate(result.navigate);
-  //  },
-  //  onSubmitFail: (_errors, _dispatch, submitError, _props) => {
-  //    Alert.alert('LoginOTP Error', submitError._error);
-  //  },
-})(LoginOTP);
+})(LoginOTPScreen);
