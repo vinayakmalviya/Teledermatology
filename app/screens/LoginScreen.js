@@ -1,8 +1,10 @@
-import React, { useState, useCallback, useMemo } from 'react';
-import { View } from 'react-native';
+import React, { useCallback, useMemo } from 'react';
 import PropTypes from 'prop-types';
+import { View } from 'react-native';
 
 import auth from '@react-native-firebase/auth';
+import { withFormik } from 'formik';
+import * as yup from 'yup';
 
 import {
   ScreenWrapper,
@@ -18,39 +20,73 @@ import { loginStyles } from './styles';
 import useScreenDimensions from '../hooks/useScreenDimensions';
 import translate from '../locales/translate';
 
-import validate from '../helpers/validation';
+const LoginForm = withFormik({
+  displayName: 'LoginForm',
+  mapPropsToValues: () => ({
+    phoneNumber: '+91 ',
+  }),
+  validationSchema: yup.object().shape({
+    phoneNumber: yup
+      .string()
+      .required()
+      .matches(/^\+(\d\s?){12}$/g),
+  }),
+})(
+  ({
+    styles,
+    navigation,
+    isSubmitting,
+    setSubmitting,
+    isValid,
+    values: { phoneNumber },
+    dirty,
+  }) => {
+    const sendOTP = useCallback(() => {
+      setSubmitting(true);
+      auth()
+        .signInWithPhoneNumber(phoneNumber.replace(/\s+/g, ''))
+        .then((confirmation) => {
+          navigation.push('LoginOTPScreen', { confirmation, phoneNumber });
+        })
+        .catch((err) => {
+          alert(err);
+        })
+        .finally(() => {
+          setSubmitting(false);
+        });
+    }, [navigation, phoneNumber, setSubmitting]);
+
+    return (
+      <View>
+        <View style={styles.inputGroup}>
+          <Headline>{translate('login.phoneNumberLabel')}</Headline>
+          <TextInput
+            name="phoneNumber"
+            placeholder={translate('login.phoneNumberPlaceholder')}
+            disabled={isSubmitting}
+            textContentType="telephoneNumber"
+            keyboardType="phone-pad"
+            autoCompleteType="tel"
+            maxLength={25}
+            returnKeyType="done"
+          />
+        </View>
+        <Button
+          onPress={sendOTP}
+          mode="contained"
+          loading={isSubmitting}
+          disabled={!dirty || !isValid || isSubmitting}>
+          {isSubmitting ? '' : translate('login.continueButtonText')}
+        </Button>
+      </View>
+    );
+  },
+);
 
 const LoginScreen = ({ navigation }) => {
-  // Set up styling
   const { width } = useScreenDimensions();
   const styles = useMemo(loginStyles({ width }), [width]);
 
-  // Set up functionality
-  const [phoneNumber, setPhoneNumber] = useState('+91 ');
-  const [submitting, setSubmitting] = useState(false);
-  const [isPhoneNumberValid, setIsPhoneNumberValid] = useState(false);
-
-  const handlePhoneNumberChange = useCallback((newPhoneNumber) => {
-    setIsPhoneNumberValid(validate('phoneNumber', newPhoneNumber));
-    setPhoneNumber(newPhoneNumber);
-  }, []);
-
-  const sendOTP = useCallback(() => {
-    setSubmitting(true);
-    auth()
-      .signInWithPhoneNumber(phoneNumber.replace(/\s+/g, ''))
-      .then((confirmation) => {
-        navigation.push('LoginOTP', { confirmation, phoneNumber });
-      })
-      .catch((err) => {
-        alert(err);
-      })
-      .finally(() => {
-        setSubmitting(false);
-      });
-  }, [phoneNumber, navigation]);
-
-  // Render
   return (
     <ScreenWrapper>
       <View style={styles.container}>
@@ -61,29 +97,7 @@ const LoginScreen = ({ navigation }) => {
         <View style={styles.illustrationContainer}>
           <LoginIllustration {...styles.illustration} />
         </View>
-        <View>
-          <View style={styles.inputGroup}>
-            <Headline>{translate('login.phoneNumberLabel')}</Headline>
-            <TextInput
-              placeholder={translate('login.phoneNumberPlaceholder')}
-              value={phoneNumber}
-              onChangeText={handlePhoneNumberChange}
-              disabled={submitting}
-              textContentType="telephoneNumber"
-              keyboardType="phone-pad"
-              autoCompleteType="tel"
-              maxLength={25}
-              returnKeyType="done"
-            />
-          </View>
-          <Button
-            onPress={sendOTP}
-            mode="contained"
-            loading={submitting}
-            disabled={!isPhoneNumberValid || submitting}>
-            {submitting ? '' : translate('login.continueButtonText')}
-          </Button>
-        </View>
+        <LoginForm styles={styles} navigation={navigation} />
       </View>
     </ScreenWrapper>
   );
