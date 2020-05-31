@@ -5,7 +5,8 @@ const loginStyles = ({ width }) => () =>
     container: {
       justifyContent: 'space-between',
       flexGrow: 1,
-      padding: 8,
+      padding: 16,
+      paddingTop: 8,
     },
     illustrationContainer: {
       paddingVertical: 12,

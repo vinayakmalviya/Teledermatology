@@ -20,9 +20,6 @@ const ScreenWrapper = ({ children }) => {
           style={{
             backgroundColor: theme.colors.background,
             flexGrow: 1,
-            paddingTop: 0,
-            paddingHorizontal: 8,
-            paddingBottom: 8,
           }}>
           {children}
         </View>
