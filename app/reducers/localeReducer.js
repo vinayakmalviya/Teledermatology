@@ -19,6 +19,8 @@ const reducer = (state = initialState, action) => {
         ...state,
         appLoaded: true,
       };
+    default:
+      return state;
   }
 };
 

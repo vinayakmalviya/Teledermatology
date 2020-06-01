@@ -1,10 +1,19 @@
 import { takeEvery, put, call, select } from 'redux-saga/effects';
 import axios from 'axios';
 import auth from '@react-native-firebase/auth';
-import { implementPromiseAction } from '@adobe/redux-saga-promise';
+import {
+  implementPromiseAction,
+  resolvePromiseAction,
+  rejectPromiseAction,
+} from '@adobe/redux-saga-promise';
 
 // import API from './API';
-import { AUTH_FAIL, AUTH_COMPLETE } from '../actions/authActions';
+import {
+  AUTH_FAIL,
+  AUTH_COMPLETE,
+  PHONE_COMPLETE,
+  OTP_COMPLETE,
+} from '../actions/authActions';
 
 const userRoute = (token, payload) =>
   axios({
@@ -21,6 +30,11 @@ const retrieveToken = () =>
     .currentUser.getIdToken(true)
     .then((token) => token)
     .catch((err) => alert(err));
+
+const phoneAuth = (authProvider, phoneNumber) =>
+  authProvider.signInWithPhoneNumber(phoneNumber);
+
+const OTPAuth = (authProvider, otp) => authProvider.confirm(otp);
 
 function* testSaga(action) {
   try {
@@ -55,16 +69,39 @@ function* testSaga(action) {
 }
 
 function* loginWithPhoneSaga(action) {
-  yield call(implementPromiseAction, action, function* () {
-    const { phoneNumber } = action.payload;
+  try {
+    const phoneNumber = action.payload;
 
     const authS = yield select((state) => state.authReducer.auth);
 
-    return yield call(authS.signInWithPhoneNumber, phoneNumber);
-  });
+    const confirmation = yield call(phoneAuth, authS, phoneNumber);
+
+    yield put({ type: PHONE_COMPLETE, payload: { confirmation } });
+    yield call(resolvePromiseAction, action, 'Confirmation Received');
+  } catch (err) {
+    yield call(rejectPromiseAction, action, err);
+  }
+}
+
+function* OTPSaga(action) {
+  try {
+    const OTP = action.payload;
+
+    const confirmation = yield select(
+      (state) => state.authReducer.authState.confirmation,
+    );
+
+    const { phoneNumber, uid } = yield call(OTPAuth, confirmation, OTP);
+
+    yield put({ type: OTP_COMPLETE });
+    yield call(resolvePromiseAction, action, { phoneNumber, uid });
+  } catch (err) {
+    yield call(rejectPromiseAction, action, err);
+  }
 }
 
 export default function* rootSaga() {
   // yield takeEvery(OTP_CONFIRM, testSaga);
   yield takeEvery('PHONE_LOGIN.TRIGGER', loginWithPhoneSaga);
+  yield takeEvery('OTP_CONFIRM.TRIGGER', OTPSaga);
 }

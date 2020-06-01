@@ -9,7 +9,7 @@ const RegisterScreen = (props) => {
   useEffect(() =>
     auth().onAuthStateChanged((user) => {
       if (!user) {
-        props.navigation.navigate('Login');
+        props.navigation.navigate('LoginScreen');
       }
     }),
   );
@@ -17,7 +17,7 @@ const RegisterScreen = (props) => {
   const handleSignOut = () => {
     auth()
       .signOut()
-      .then(() => props.navigation.navigate('Login'))
+      .then(() => props.navigation.navigate('LoginScreen'))
       .catch((err) => alert(err));
   };
 

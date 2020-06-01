@@ -6,6 +6,7 @@ import { Snackbar } from 'react-native-paper';
 import { withFormik } from 'formik';
 import * as yup from 'yup';
 
+import { connect } from 'react-redux';
 import {
   ScreenWrapper,
   Title,
@@ -19,6 +20,8 @@ import OTPIllustration from '../../assets/illustrations/OTPIllustration.svg';
 import { loginStyles } from './styles';
 import translate from '../locales/translate';
 import useScreenDimensions from '../hooks/useScreenDimensions';
+
+import { otpAction } from '../actions/authActions';
 
 const LoginOTPForm = withFormik({
   displayName: 'LoginOTPForm',
@@ -45,8 +48,7 @@ const LoginOTPForm = withFormik({
   }) => {
     const confirmOTP = useCallback(() => {
       setSubmitting(true);
-      confirmation
-        .confirm(otp)
+      confirmation(otp)
         .then(({ phoneNumber, uid }) => {
           alert(`Done \n${phoneNumber}\n${uid}`);
         })
@@ -84,12 +86,7 @@ const LoginOTPForm = withFormik({
   },
 );
 
-const LoginOTPScreen = ({
-  navigation,
-  route: {
-    params: { confirmation },
-  },
-}) => {
+const LoginOTPScreen = ({ navigation, confirmOTP }) => {
   const { width } = useScreenDimensions();
   const styles = useMemo(loginStyles({ width }), [width]);
 
@@ -113,7 +110,7 @@ const LoginOTPScreen = ({
         </View>
         <LoginOTPForm
           styles={styles}
-          confirmation={confirmation}
+          confirmation={confirmOTP}
           showSnackbar={showSnackbar}
         />
       </View>
@@ -131,13 +128,10 @@ LoginOTPScreen.propTypes = {
   navigation: PropTypes.shape({
     navigate: PropTypes.func.isRequired,
   }).isRequired,
-  route: PropTypes.shape({
-    params: PropTypes.shape({
-      confirmation: PropTypes.shape({
-        confirm: PropTypes.func.isRequired,
-      }).isRequired,
-    }).isRequired,
-  }).isRequired,
 };
 
-export default LoginOTPScreen;
+const mapDispatchToProps = (dispatch) => ({
+  confirmOTP: (OTP) => dispatch(otpAction(OTP)),
+});
+
+export default connect(null, mapDispatchToProps)(LoginOTPScreen);

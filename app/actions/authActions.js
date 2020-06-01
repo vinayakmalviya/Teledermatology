@@ -1,6 +1,8 @@
 import { createPromiseAction } from '@adobe/redux-saga-promise';
 
 export const SET_AUTH = 'SET_AUTH';
+export const PHONE_COMPLETE = 'PHONE_COMPLETE';
+export const OTP_COMPLETE = 'OTP_COMPLETE';
 export const AUTH_COMPLETE = 'AUTH_COMPLETE';
 export const AUTH_FAIL = 'AUTH_FAIL';
 

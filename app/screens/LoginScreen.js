@@ -1,6 +1,7 @@
 import React, { useCallback, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { View } from 'react-native';
+import { connect } from 'react-redux';
 
 import auth from '@react-native-firebase/auth';
 import { withFormik } from 'formik';
@@ -19,6 +20,8 @@ import LoginIllustration from '../../assets/illustrations/LoginIllustration.svg'
 import { loginStyles } from './styles';
 import useScreenDimensions from '../hooks/useScreenDimensions';
 import translate from '../locales/translate';
+
+import { loginWithPhoneAction } from '../actions/authActions';
 
 const LoginForm = withFormik({
   displayName: 'LoginForm',
@@ -40,21 +43,18 @@ const LoginForm = withFormik({
     isValid,
     values: { phoneNumber },
     dirty,
+    submitAction,
   }) => {
     const sendOTP = useCallback(() => {
       setSubmitting(true);
-      auth()
-        .signInWithPhoneNumber(phoneNumber.replace(/\s+/g, ''))
-        .then((confirmation) => {
-          navigation.push('LoginOTPScreen', { confirmation, phoneNumber });
+      submitAction(phoneNumber.replace(/\s+/g, ''))
+        .then((value) => {
+          alert(JSON.stringify(value));
+          navigation.navigate('LoginOTPScreen');
         })
-        .catch((err) => {
-          alert(err);
-        })
-        .finally(() => {
-          setSubmitting(false);
-        });
-    }, [navigation, phoneNumber, setSubmitting]);
+        .catch((err) => console.log(err.message))
+        .finally(() => setSubmitting(false));
+    }, [submitAction, phoneNumber, setSubmitting, navigation]);
 
     return (
       <View>
@@ -83,7 +83,7 @@ const LoginForm = withFormik({
   },
 );
 
-const LoginScreen = ({ navigation }) => {
+const LoginScreen = ({ navigation, loginWithPhoneNumber }) => {
   const { width } = useScreenDimensions();
   const styles = useMemo(loginStyles({ width }), [width]);
 
@@ -97,7 +97,11 @@ const LoginScreen = ({ navigation }) => {
         <View style={styles.illustrationContainer}>
           <LoginIllustration {...styles.illustration} />
         </View>
-        <LoginForm styles={styles} navigation={navigation} />
+        <LoginForm
+          styles={styles}
+          navigation={navigation}
+          submitAction={loginWithPhoneNumber}
+        />
       </View>
     </ScreenWrapper>
   );
@@ -109,4 +113,9 @@ LoginScreen.propTypes = {
   }).isRequired,
 };
 
-export default LoginScreen;
+const mapDispatchToProps = (dispatch) => ({
+  loginWithPhoneNumber: (phoneNumber) =>
+    dispatch(loginWithPhoneAction(phoneNumber)),
+});
+
+export default connect(null, mapDispatchToProps)(LoginScreen);
