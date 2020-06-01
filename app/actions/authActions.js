@@ -1,11 +1,18 @@
-export const OTP_CONFIRM = 'OTP_CONFIRM';
+import { createPromiseAction } from '@adobe/redux-saga-promise';
+
+export const SET_AUTH = 'SET_AUTH';
 export const AUTH_COMPLETE = 'AUTH_COMPLETE';
 export const AUTH_FAIL = 'AUTH_FAIL';
 
-export const otpConfirm = (phone, uid, resolve, reject) => ({
-  type: OTP_CONFIRM,
-  phone,
-  uid,
-  resolve,
-  reject,
+export const setAuthAction = (auth) => ({
+  type: SET_AUTH,
+  payload: {
+    auth,
+  },
 });
+
+export const loginWithPhoneAction = createPromiseAction('PHONE_LOGIN');
+
+export const otpAction = createPromiseAction('OTP_CONFIRM');
+
+export const registerUserAction = createPromiseAction('REGISTER_USER');

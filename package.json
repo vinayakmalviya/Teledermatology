@@ -10,6 +10,7 @@
     "lint": "eslint . --ignore-path .gitignore"
   },
   "dependencies": {
+    "@adobe/redux-saga-promise": "^1.1.1",
     "@react-native-community/masked-view": "^0.1.10",
     "@react-native-firebase/app": "^6.7.1",
     "@react-native-firebase/auth": "^6.7.1",

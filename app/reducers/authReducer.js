@@ -1,17 +1,21 @@
-import { AUTH_COMPLETE } from '../actions/authActions';
+import { SET_AUTH } from '../actions/authActions';
 
 const initialState = {
-  isLoggedIn: false,
-  uid: '',
+  authLoaded: false,
+  auth: {},
+  userLoggedIn: false,
+  userRegistered: false,
+  authState: {},
+  userData: {},
 };
 
 const reducer = (state = initialState, action) => {
   switch (action.type) {
-    case AUTH_COMPLETE:
+    case SET_AUTH:
       return {
         ...state,
-        isLoggedIn: true,
-        // uid: action.uid,
+        authLoaded: true,
+        auth: action.payload.auth,
       };
     default:
       return state;

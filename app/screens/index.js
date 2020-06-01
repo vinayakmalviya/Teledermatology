@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
+import { connect } from 'react-redux';
 
 import LoginScreen from './LoginScreen';
 import LoginOTPScreen from './LoginOTPScreen';
@@ -38,4 +39,10 @@ Screens.propTypes = {
   userRegistered: PropTypes.bool.isRequired,
 };
 
-export default Screens;
+const mapStateToProps = (state) => ({
+  appLoaded: state.localeReducer.appLoaded,
+  userLoggedIn: state.authReducer.userLoggedIn,
+  userRegistered: state.authReducer.userRegistered,
+});
+
+export default connect(mapStateToProps)(Screens);

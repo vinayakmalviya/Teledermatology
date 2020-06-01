@@ -1,9 +1,10 @@
 import { takeEvery, put, call, select } from 'redux-saga/effects';
 import axios from 'axios';
 import auth from '@react-native-firebase/auth';
+import { implementPromiseAction } from '@adobe/redux-saga-promise';
 
 // import API from './API';
-import { OTP_CONFIRM, AUTH_FAIL, AUTH_COMPLETE } from '../actions/authActions';
+import { AUTH_FAIL, AUTH_COMPLETE } from '../actions/authActions';
 
 const userRoute = (token, payload) =>
   axios({
@@ -53,6 +54,17 @@ function* testSaga(action) {
   }
 }
 
+function* loginWithPhoneSaga(action) {
+  yield call(implementPromiseAction, action, function* () {
+    const { phoneNumber } = action.payload;
+
+    const authS = yield select((state) => state.authReducer.auth);
+
+    return yield call(authS.signInWithPhoneNumber, phoneNumber);
+  });
+}
+
 export default function* rootSaga() {
-  yield takeEvery(OTP_CONFIRM, testSaga);
+  // yield takeEvery(OTP_CONFIRM, testSaga);
+  yield takeEvery('PHONE_LOGIN.TRIGGER', loginWithPhoneSaga);
 }

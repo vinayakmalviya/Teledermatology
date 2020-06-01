@@ -2,11 +2,18 @@ import React, { useEffect, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { View } from 'react-native';
 import { ActivityIndicator } from 'react-native-paper';
+import { connect } from 'react-redux';
 
 import auth from '@react-native-firebase/auth';
 
 import { ScreenWrapper } from '../components';
 import { loadingStyles } from './styles';
+
+import { setAuthAction } from '../actions/authActions';
+import {
+  setLanguageAction,
+  setAppLoadedAction,
+} from '../actions/localeActions';
 
 const LoadingScreen = ({
   authLoaded = false,
@@ -46,4 +53,15 @@ LoadingScreen.propTypes = {
   setAppLoaded: PropTypes.func.isRequired,
 };
 
-export default LoadingScreen;
+const mapStateToProps = (state) => ({
+  authLoaded: state.authReducer.authLoaded,
+  languageLoaded: state.localeReducer.languageLoaded,
+});
+
+const mapDispatchToProps = (dispatch) => ({
+  setAuth: (payload) => dispatch(setAuthAction(payload)),
+  setLanguage: (payload) => dispatch(setLanguageAction(payload)),
+  setAppLoaded: () => dispatch(setAppLoadedAction()),
+});
+
+export default connect(mapStateToProps, mapDispatchToProps)(LoadingScreen);
