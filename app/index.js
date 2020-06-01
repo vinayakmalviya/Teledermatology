@@ -1,14 +1,15 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   configureFonts,
   DefaultTheme,
   Provider as PaperProvider,
 } from 'react-native-paper';
 import { Provider as ReduxProvider } from 'react-redux';
+import * as RNLocalize from 'react-native-localize';
 
-// import Navigator from './config/routes';
 import Screens from './screens';
 import store from './config/store';
+import initalizeTranslations from './locales/initialize';
 
 /* Fonts for react-native-paper */
 const fontConfig = {
@@ -44,6 +45,14 @@ const theme = {
 };
 
 const App = () => {
+  useEffect(() => {
+    RNLocalize.addEventListener('change', initalizeTranslations);
+
+    return () => {
+      RNLocalize.removeEventListener('change', initalizeTranslations);
+    };
+  }, []);
+
   return (
     <ReduxProvider store={store}>
       <PaperProvider theme={theme}>
