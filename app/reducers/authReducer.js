@@ -1,4 +1,4 @@
-import { SET_AUTH, PHONE_COMPLETE, OTP_COMPLETE } from '../actions/authActions';
+import { SET_AUTH, PHONE_COMPLETE, OTP_COMPLETE, NEW_REGISTER } from '../actions/authActions';
 
 const initialState = {
   authLoaded: false,
@@ -32,10 +32,14 @@ const reducer = (state = initialState, action) => {
           confirmation: action.payload.confirmation,
         },
       };
-    case OTP_COMPLETE:
+    case NEW_REGISTER:
       return {
         ...state,
-        userLoggedIn: true,
+        userData: {
+          ...state.userData,
+          uid: action.payload.uid,
+          phoneNumber: action.payload.phoneNumber,
+        },
       };
     default:
       return state;
