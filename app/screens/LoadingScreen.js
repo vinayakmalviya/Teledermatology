@@ -4,13 +4,34 @@ import { View } from 'react-native';
 import { ActivityIndicator } from 'react-native-paper';
 import { connect } from 'react-redux';
 
+import auth from '@react-native-firebase/auth';
+import initializeTranslations from '../locales/initialize';
+
 import { ScreenWrapper } from '../components';
 import { loadingStyles } from './styles';
 
-import { setAppLoadedAction } from '../actions/localeActions';
+import { setAuthAction } from '../actions/authActions';
+import {
+  setLanguageAction,
+  setAppLoadedAction,
+} from '../actions/localeActions';
 
-const LoadingScreen = ({ authLoaded, languageLoaded, setAppLoaded }) => {
+const LoadingScreen = ({
+  authLoaded,
+  languageLoaded,
+  setAuth,
+  setLanguage,
+  setAppLoaded,
+}) => {
   const styles = useMemo(loadingStyles(), []);
+
+  useEffect(() => {
+    setAuth(auth());
+  }, [setAuth]);
+
+  useEffect(() => {
+    initializeTranslations().then(setLanguage);
+  }, [setLanguage]);
 
   useEffect(() => {
     authLoaded && languageLoaded && setAppLoaded();
@@ -28,6 +49,8 @@ const LoadingScreen = ({ authLoaded, languageLoaded, setAppLoaded }) => {
 LoadingScreen.propTypes = {
   authLoaded: PropTypes.bool.isRequired,
   languageLoaded: PropTypes.bool.isRequired,
+  setAuth: PropTypes.func.isRequired,
+  setLanguage: PropTypes.func.isRequired,
   setAppLoaded: PropTypes.func.isRequired,
 };
 
@@ -37,6 +60,8 @@ const mapStateToProps = (state) => ({
 });
 
 const mapDispatchToProps = (dispatch) => ({
+  setAuth: (payload) => dispatch(setAuthAction(payload)),
+  setLanguage: (payload) => dispatch(setLanguageAction(payload)),
   setAppLoaded: () => dispatch(setAppLoadedAction()),
 });
 
