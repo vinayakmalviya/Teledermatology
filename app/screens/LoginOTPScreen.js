@@ -5,8 +5,8 @@ import { Snackbar } from 'react-native-paper';
 
 import { withFormik } from 'formik';
 import * as yup from 'yup';
-
 import { connect } from 'react-redux';
+
 import {
   ScreenWrapper,
   Title,
@@ -86,7 +86,7 @@ const LoginOTPForm = withFormik({
   },
 );
 
-const LoginOTPScreen = ({ navigation, confirmOTP }) => {
+const LoginOTPScreen = ({ confirmOTP }) => {
   const { width } = useScreenDimensions();
   const styles = useMemo(loginStyles({ width }), [width]);
 

@@ -8,6 +8,7 @@ const ScreenWrapper = ({ children }) => {
   return (
     <SafeAreaView style={{ flexGrow: 1 }}>
       <ScrollView
+        keyboardShouldPersistTaps="handled"
         contentContainerStyle={{
           flexGrow: 1,
         }}>

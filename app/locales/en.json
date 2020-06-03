@@ -13,5 +13,17 @@
     "otpPlaceholder": "OTP",
     "loginButtonText": "Login",
     "loginError": "Could not log you in. Try again."
+  },
+  "register": {
+    "formTitle": "Your Details",
+    "fullNameLabel": "Full Name",
+    "fullNamePlaceholder": "Name",
+    "dobLabel": "Date of Birth",
+    "genderLabel": "Gender",
+    "emailLabel": "Email (optional)",
+    "emailPlaceholder": "foo@bar.com",
+    "diseasesLabel": "Existing Diseases",
+    "diseasesPlaceholder": "Type to add",
+    "registerButtonText": "Save"
   }
 }

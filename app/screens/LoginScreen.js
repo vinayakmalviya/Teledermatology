@@ -1,11 +1,10 @@
 import React, { useCallback, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { View } from 'react-native';
-import { connect } from 'react-redux';
 
-import auth from '@react-native-firebase/auth';
 import { withFormik } from 'formik';
 import * as yup from 'yup';
+import { connect } from 'react-redux';
 
 import {
   ScreenWrapper,
