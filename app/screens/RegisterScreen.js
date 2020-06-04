@@ -1,7 +1,6 @@
 import React, { useCallback, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { View } from 'react-native';
-import { Snackbar } from 'react-native-paper';
 
 import { withFormik } from 'formik';
 import * as yup from 'yup';
@@ -61,15 +60,8 @@ const RegisterForm = withFormik({
     const handleRegister = useCallback(() => {
       setSubmitting(true);
       registerUser(values)
-        .then(() => {
-          alert('Hello');
-        })
-        .catch(() => {
-          showSnackbar();
-        })
-        .finally(() => {
-          setSubmitting(false);
-        });
+        .catch((err) => showSnackbar(JSON.stringify(err)))
+        .finally(() => setSubmitting(false));
     }, [registerUser, values, showSnackbar, setSubmitting]);
 
     return (
@@ -138,11 +130,7 @@ const RegisterForm = withFormik({
 
 const RegisterScreen = ({ registerUser }) => {
   const styles = useMemo(registerStyles(), []);
-  const {
-    snackbarVisible,
-    showSnackbar,
-    handleSnackbarDismiss,
-  } = useSnackbar();
+  const { Snackbar, showSnackbar } = useSnackbar();
 
   return (
     <ScreenWrapper>
@@ -157,12 +145,7 @@ const RegisterScreen = ({ registerUser }) => {
           showSnackbar={showSnackbar}
         />
       </View>
-      <Snackbar
-        visible={snackbarVisible}
-        onDismiss={handleSnackbarDismiss}
-        duration={Snackbar.DURATION_SHORT}>
-        Could not log in.
-      </Snackbar>
+      <Snackbar />
     </ScreenWrapper>
   );
 };

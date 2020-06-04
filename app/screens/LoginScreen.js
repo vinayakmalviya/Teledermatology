@@ -17,8 +17,9 @@ import {
 import LoginIllustration from '../../assets/illustrations/LoginIllustration.svg';
 
 import { loginStyles } from './styles';
-import useScreenDimensions from '../hooks/useScreenDimensions';
 import translate from '../locales/translate';
+import useScreenDimensions from '../hooks/useScreenDimensions';
+import useSnackbar from '../hooks/useSnackbar';
 
 import { loginWithPhoneAction } from '../actions/authActions';
 
@@ -40,19 +41,18 @@ const LoginForm = withFormik({
     isSubmitting,
     setSubmitting,
     isValid,
-    values: { phoneNumber },
+    values,
     dirty,
     submitAction,
+    showSnackbar,
   }) => {
     const sendOTP = useCallback(() => {
       setSubmitting(true);
-      submitAction(phoneNumber.replace(/\s+/g, ''))
-        .then((value) => {
-          navigation.navigate('LoginOTPScreen');
-        })
-        .catch((err) => console.log(err.message))
+      submitAction({ phoneNumber: values.phoneNumber.replace(/\s+/g, '') })
+        .then(() => navigation.navigate('LoginOTPScreen'))
+        .catch((err) => showSnackbar(JSON.stringify(err)))
         .finally(() => setSubmitting(false));
-    }, [submitAction, phoneNumber, setSubmitting, navigation]);
+    }, [submitAction, values, setSubmitting, navigation, showSnackbar]);
 
     return (
       <View>
@@ -84,6 +84,7 @@ const LoginForm = withFormik({
 const LoginScreen = ({ navigation, loginWithPhoneNumber }) => {
   const { width } = useScreenDimensions();
   const styles = useMemo(loginStyles({ width }), [width]);
+  const { Snackbar, showSnackbar } = useSnackbar();
 
   return (
     <ScreenWrapper>
@@ -99,8 +100,10 @@ const LoginScreen = ({ navigation, loginWithPhoneNumber }) => {
           styles={styles}
           navigation={navigation}
           submitAction={loginWithPhoneNumber}
+          showSnackbar={showSnackbar}
         />
       </View>
+      <Snackbar />
     </ScreenWrapper>
   );
 };

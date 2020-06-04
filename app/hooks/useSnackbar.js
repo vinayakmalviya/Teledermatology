@@ -1,16 +1,37 @@
-import { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
+import { Snackbar } from 'react-native-paper';
 
-const useSnackbar = () => {
+const useSnackbar = (props) => {
   const [snackbarVisible, setSnackbarVisible] = useState(false);
+  const [snackbarContent, setSnackbarContent] = useState(null);
 
-  const showSnackbar = useCallback(() => setSnackbarVisible(true), []);
+  const handleSnackbarDismiss = useCallback(() => {
+    setSnackbarVisible(false);
+    setSnackbarContent(null);
+  }, []);
 
-  const handleSnackbarDismiss = useCallback(
-    () => setSnackbarVisible(false),
-    [],
+  useEffect(() => {
+    snackbarContent && setSnackbarVisible(true);
+  }, [snackbarContent]);
+
+  const renderSnackbar = useCallback(
+    (overrideProps) => (
+      <Snackbar
+        duration={3000}
+        {...props}
+        {...overrideProps}
+        visible={snackbarVisible}
+        onDismiss={handleSnackbarDismiss}>
+        {snackbarContent}
+      </Snackbar>
+    ),
+    [props, snackbarVisible, handleSnackbarDismiss, snackbarContent],
   );
 
-  return { snackbarVisible, showSnackbar, handleSnackbarDismiss };
+  return {
+    Snackbar: renderSnackbar,
+    showSnackbar: setSnackbarContent,
+  };
 };
 
 export default useSnackbar;

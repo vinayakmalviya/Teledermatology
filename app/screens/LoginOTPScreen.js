@@ -1,7 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
 import { View } from 'react-native';
-import { Snackbar } from 'react-native-paper';
 
 import { withFormik } from 'formik';
 import * as yup from 'yup';
@@ -20,6 +19,7 @@ import OTPIllustration from '../../assets/illustrations/OTPIllustration.svg';
 import { loginStyles } from './styles';
 import translate from '../locales/translate';
 import useScreenDimensions from '../hooks/useScreenDimensions';
+import useSnackbar from '../hooks/useSnackbar';
 
 import { otpAction } from '../actions/authActions';
 
@@ -43,19 +43,15 @@ const LoginOTPForm = withFormik({
     isSubmitting,
     setSubmitting,
     isValid,
-    values: { otp },
+    values,
     dirty,
   }) => {
     const confirmOTP = useCallback(() => {
       setSubmitting(true);
-      confirmation(otp)
-        .catch(() => {
-          showSnackbar();
-        })
-        .finally(() => {
-          setSubmitting(false);
-        });
-    }, [confirmation, showSnackbar, setSubmitting, otp]);
+      confirmation(values)
+        .catch((err) => showSnackbar(JSON.stringify(err)))
+        .finally(() => setSubmitting(false));
+    }, [confirmation, showSnackbar, setSubmitting, values]);
 
     return (
       <View>
@@ -86,14 +82,7 @@ const LoginOTPForm = withFormik({
 const LoginOTPScreen = ({ confirmOTP }) => {
   const { width } = useScreenDimensions();
   const styles = useMemo(loginStyles({ width }), [width]);
-
-  const [snackbarVisible, setSnackBarVisible] = useState(false);
-
-  const showSnackbar = useCallback(() => setSnackBarVisible(true), []);
-  const handleSnackbarDismiss = useCallback(
-    () => setSnackBarVisible(false),
-    [],
-  );
+  const { Snackbar, showSnackbar } = useSnackbar();
 
   return (
     <ScreenWrapper>
@@ -111,12 +100,7 @@ const LoginOTPScreen = ({ confirmOTP }) => {
           showSnackbar={showSnackbar}
         />
       </View>
-      <Snackbar
-        visible={snackbarVisible}
-        onDismiss={handleSnackbarDismiss}
-        duration={Snackbar.DURATION_SHORT}>
-        {translate('otp.loginError')}
-      </Snackbar>
+      <Snackbar />
     </ScreenWrapper>
   );
 };
