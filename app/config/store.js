@@ -4,7 +4,7 @@ import createSagaMiddleWare from 'redux-saga';
 import { promiseMiddleware } from '@adobe/redux-saga-promise';
 
 import reducer from '../reducers';
-import rootSaga from './sagas';
+import rootSaga from '../sagas';
 
 const sagaMiddleWare = createSagaMiddleWare();
 const middleware = [promiseMiddleware, sagaMiddleWare];
