@@ -20,7 +20,7 @@ const requestAPI = (route, request, payload) =>
   })
     .then((response) => ({ response: response.data, error: null }))
     .catch((err) => {
-      const { status, data } = err.response;
+      const { status = {}, data = {} } = err.response || {};
 
       let error = {};
 
@@ -74,7 +74,7 @@ const retrieveToken = (authProvider) =>
 const phoneAuth = (authProvider, phoneNumber) =>
   authProvider.signInWithPhoneNumber(phoneNumber);
 
-const OTPAuth = (authProvider, otp) => authProvider.confirm(otp);
+const otpAuth = (authProvider, otp) => authProvider.confirm(otp);
 
 function* loginWithPhoneSaga(action) {
   try {
@@ -96,7 +96,7 @@ function* loginWithPhoneSaga(action) {
   }
 }
 
-function* OTPSaga(action) {
+function* otpSaga(action) {
   try {
     const OTP = action.payload;
 
@@ -105,7 +105,7 @@ function* OTPSaga(action) {
       auth: state.authReducer.auth,
     }));
 
-    const { phoneNumber, uid } = yield call(OTPAuth, confirmation, OTP);
+    const { phoneNumber, uid } = yield call(otpAuth, confirmation, OTP);
 
     API.defaults.headers.common.authtoken = yield call(retrieveToken, auth);
 
@@ -113,7 +113,7 @@ function* OTPSaga(action) {
       requestAPI,
       '/patient/login',
       'POST',
-      { uid },
+      { _id: uid },
     );
 
     if (error) {
@@ -146,7 +146,42 @@ function* OTPSaga(action) {
   }
 }
 
+function* registerSaga(action) {
+  try {
+    const userData = action.payload;
+
+    const { _id, phoneNumber } = yield select((state) => ({
+      _id: state.authReducer.userData._id,
+      phoneNumber: state.authReducer.userData.phoneNumber,
+    }));
+
+    console.log(phoneNumber);
+
+    const { response, error } = yield call(
+      requestAPI,
+      '/patient/register',
+      'POST',
+      { _id, phoneNumber, ...userData },
+    );
+
+    if (error) {
+      yield call(rejectPromiseAction, action, error);
+    } else if (response) {
+      yield put({ type: AUTH_COMPLETE, payload: { ...response } });
+      yield call(resolvePromiseAction, action, 'Register Done');
+    }
+  } catch (err) {
+    console.log(err);
+    yield call(rejectPromiseAction, action, {
+      type: errorTypes.internalError,
+      message: 'Some internal error occurred. Please try again later',
+      details: err.message || {},
+    });
+  }
+}
+
 export default function* rootSaga() {
   yield takeEvery('PHONE_LOGIN.TRIGGER', loginWithPhoneSaga);
-  yield takeEvery('OTP_CONFIRM.TRIGGER', OTPSaga);
+  yield takeEvery('OTP_CONFIRM.TRIGGER', otpSaga);
+  yield takeEvery('REGISTER_USER.TRIGGER', registerSaga);
 }

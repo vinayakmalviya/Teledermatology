@@ -31,14 +31,14 @@ const initialDate = new Date(1900, 0, 2);
 const RegisterForm = withFormik({
   displayName: 'RegisterForm',
   mapPropsToValues: () => ({
-    fullName: '',
+    name: '',
     dob: new Date(),
     gender: 'male',
     email: '',
     diseases: [],
   }),
   validationSchema: yup.object().shape({
-    fullName: yup
+    name: yup
       .string()
       .required()
       .matches(/^([a-zA-Z]{3,30}\s*)+$/g),
@@ -77,7 +77,7 @@ const RegisterForm = withFormik({
         <View style={styles.inputGroup}>
           <Headline>{translate('register.formTitle')}</Headline>
           <TextInput
-            name="fullName"
+            name="name"
             label={translate('register.fullNameLabel')}
             placeholder={translate('register.fullNamePlaceholder')}
             disabled={isSubmitting}

@@ -48,7 +48,6 @@ const LoginForm = withFormik({
       setSubmitting(true);
       submitAction(phoneNumber.replace(/\s+/g, ''))
         .then((value) => {
-          alert(JSON.stringify(value));
           navigation.navigate('LoginOTPScreen');
         })
         .catch((err) => console.log(err.message))

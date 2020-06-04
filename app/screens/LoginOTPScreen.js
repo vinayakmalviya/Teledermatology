@@ -49,9 +49,6 @@ const LoginOTPForm = withFormik({
     const confirmOTP = useCallback(() => {
       setSubmitting(true);
       confirmation(otp)
-        .then((res) => {
-          alert(JSON.stringify(res));
-        })
         .catch(() => {
           showSnackbar();
         })
