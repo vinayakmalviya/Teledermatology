@@ -10,7 +10,31 @@ import {
   NEW_REGISTER,
   AUTH_COMPLETE,
 } from '../actions/authActions';
+
 import errorTypes from '../constants/errorTypes';
+import defaultDict from '../helpers/defaultDict';
+
+const responseCodeErrorMap = defaultDict(
+  {
+    404: errorTypes.COMMON.INTERNAL_ERROR,
+    500: errorTypes.COMMON.SERVER_ERROR,
+    422: errorTypes.COMMON.INVALID_REQUEST,
+    400: errorTypes.COMMON.INTERNAL_ERROR,
+  },
+  errorTypes.COMMON.NETWORK_ERROR,
+);
+
+const firebaseErrorMap = defaultDict(
+  {
+    'auth/captcha-check-failed': errorTypes.AUTH.LOGIN.CAPTCHA_FAIL,
+    'auth/invalid-phone-number': errorTypes.AUTH.LOGIN.INVALID_PHONE,
+    'auth/missing-phone-number': errorTypes.AUTH.LOGIN.MISSING_PHONE,
+    'auth/user-disabled': errorTypes.AUTH.LOGIN.BLOCKED_USER,
+    'auth/invalid-verification-code': errorTypes.AUTH.LOGIN.INVALID_OTP,
+    'auth/missing-verification-code': errorTypes.AUTH.LOGIN.MISSING_OTP,
+  },
+  errorTypes.COMMON.INTERNAL_ERROR,
+);
 
 const requestAPI = (route, request, payload) =>
   API({
@@ -20,46 +44,11 @@ const requestAPI = (route, request, payload) =>
   })
     .then((response) => ({ response: response.data, error: null }))
     .catch((err) => {
-      const { status = {}, data = {} } = err.response || {};
-
-      let error = {};
-
-      switch (status) {
-        case 404:
-          error = {
-            type: errorTypes.COMMON.INTERNAL_ERROR,
-            message: data.message,
-          };
-          break;
-        case 500:
-          error = {
-            type: errorTypes.COMMON.SERVER_ERROR,
-            details: data.message,
-          };
-          break;
-        case 422:
-          error = {
-            type: errorTypes.COMMON.INVALID_REQUEST,
-            details: data.error,
-          };
-          break;
-        case 400:
-          error = {
-            type: errorTypes.userError,
-            message: data.message,
-            details: data.details || {},
-          };
-          break;
-        default:
-          error = {
-            type: errorTypes.COMMON.NETWORK_ERROR,
-          };
-          break;
-      }
+      const { status = {} } = err.response || {};
 
       return {
         response: null,
-        error,
+        error: { type: responseCodeErrorMap[status] },
       };
     });
 
@@ -71,26 +60,7 @@ const phoneAuth = (authProvider, phoneNumber) =>
     .signInWithPhoneNumber(phoneNumber)
     .then((confirmation) => ({ confirmation, error: null }))
     .catch((err) => {
-      const error = {};
-      switch (err.code) {
-        case 'auth/captcha-check-failed':
-          error.type = errorTypes.AUTH.LOGIN.CAPTCHA_FAIL;
-          break;
-        case 'auth/invalid-phone-number':
-          error.type = errorTypes.AUTH.LOGIN.INVALID_PHONE;
-          break;
-        case 'auth/missing-phone-number':
-          error.type = errorTypes.AUTH.LOGIN.MISSING_PHONE;
-          break;
-        case 'auth/user-disabled':
-          error.type = errorTypes.AUTH.LOGIN.BLOCKED_USER;
-          break;
-        default:
-          error.type = errorTypes.COMMON.INTERNAL_ERROR;
-          break;
-      }
-
-      return { confirm: null, error };
+      return { confirm: null, error: { type: firebaseErrorMap[err.code] } };
     });
 
 const otpAuth = (authProvider, otp) =>
@@ -98,21 +68,11 @@ const otpAuth = (authProvider, otp) =>
     .confirm(otp)
     .then(({ phoneNumber, uid }) => ({ phoneNumber, uid, error: null }))
     .catch((err) => {
-      const otpError = {};
-
-      switch (err.code) {
-        case 'auth/invalid-verification-code':
-          otpError.type = errorTypes.AUTH.LOGIN.INVALID_OTP;
-          break;
-        case 'auth/missing-verification-code':
-          otpError.type = errorTypes.AUTH.LOGIN.MISSING_OTP;
-          break;
-        default:
-          otpError.type = errorTypes.COMMON.INTERNAL_ERROR;
-          break;
-      }
-
-      return { phoneNumber: null, uid: null, otpError };
+      return {
+        phoneNumber: null,
+        uid: null,
+        otpError: { type: firebaseErrorMap[err.code] },
+      };
     });
 
 function* loginWithPhoneSaga(action) {
