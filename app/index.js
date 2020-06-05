@@ -7,7 +7,7 @@ import {
 import { Provider as ReduxProvider } from 'react-redux';
 import * as RNLocalize from 'react-native-localize';
 
-import Screens from './screens';
+import Navigator from './screens/Navigator';
 import store from './config/store';
 import initalizeTranslations from './locales/initialize';
 
@@ -56,7 +56,7 @@ const App = () => {
   return (
     <ReduxProvider store={store}>
       <PaperProvider theme={theme}>
-        <Screens />
+        <Navigator />
       </PaperProvider>
     </ReduxProvider>
   );

@@ -4,15 +4,15 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { connect } from 'react-redux';
 
-import LoginScreen from './LoginScreen';
-import LoginOTPScreen from './LoginOTPScreen';
-import RegisterScreen from './RegisterScreen';
-import HomeScreen from './HomeScreen';
-import LoadingScreen from './LoadingScreen';
+import LoginScreen from './Login';
+import LoginOTPScreen from './LoginOTP';
+import RegisterScreen from './Register';
+import HomeScreen from './Home';
+import LoadingScreen from './Loading';
 
 const Stack = createStackNavigator();
 
-const Screens = ({
+const Navigator = ({
   appLoaded = false,
   userLoggedIn = false,
   userRegistered = false,
@@ -22,8 +22,8 @@ const Screens = ({
       <LoadingScreen />
     ) : !userLoggedIn ? (
       <Stack.Navigator headerMode="None">
-        <Stack.Screen name="LoginScreen" component={LoginScreen} />
-        <Stack.Screen name="LoginOTPScreen" component={LoginOTPScreen} />
+        <Stack.Screen name="Login" component={LoginScreen} />
+        <Stack.Screen name="LoginOTP" component={LoginOTPScreen} />
       </Stack.Navigator>
     ) : !userRegistered ? (
       <RegisterScreen />
@@ -33,7 +33,7 @@ const Screens = ({
   </NavigationContainer>
 );
 
-Screens.propTypes = {
+Navigator.propTypes = {
   appLoaded: PropTypes.bool.isRequired,
   userLoggedIn: PropTypes.bool.isRequired,
   userRegistered: PropTypes.bool.isRequired,
@@ -45,4 +45,4 @@ const mapStateToProps = (state) => ({
   userRegistered: state.authReducer.userRegistered,
 });
 
-export default connect(mapStateToProps)(Screens);
+export default connect(mapStateToProps)(Navigator);
