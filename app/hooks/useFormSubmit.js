@@ -1,5 +1,11 @@
 import { useCallback } from 'react';
 
+import translate from '../locales/translate';
+
+const parseError = ({ type }) => {
+  throw translate(`error.${type}`);
+};
+
 const useFormSubmit = ({
   values,
   formatValues = (v) => v,
@@ -12,9 +18,7 @@ const useFormSubmit = ({
     setSubmitting && setSubmitting(true);
     onSubmit(formatValues(values))
       .then(onSubmitSuccess)
-      .catch((err) => {
-        throw JSON.stringify(err);
-      })
+      .catch(parseError)
       .catch(onSubmitFail)
       .finally(() => setSubmitting && setSubmitting(false));
   }, [

@@ -25,5 +25,18 @@
     "diseasesLabel": "Existing Diseases",
     "diseasesPlaceholder": "Type to add",
     "registerButtonText": "Save"
+  },
+  "error": {
+    "INVALID_PHONE": "The phone number is invalid.",
+    "MISSING_PHONE": "Please enter the phone number.",
+    "BLOCKED_USER": "This account is blocked.",
+    "INVALID_OTP": "The OTP is invalid.",
+    "MISSING_OTP": "Please enter the OTP.",
+    "INVALID_FIELD": "Invalid values passed.",
+    "NETWORK_ERROR": "Could not connect to the server.",
+    "SERVER_ERROR": "Something went wrong with the server.",
+    "CAPTCHA_FAIL": "Something went wrong, try again.",
+    "INTERNAL_ERROR": "Something went wrong, try again.",
+    "INVALID_REQUEST": "Something went wrong, try again."
   }
 }
