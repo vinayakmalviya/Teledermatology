@@ -11,8 +11,7 @@
   "otp": {
     "otpLabel": "Enter OTP",
     "otpPlaceholder": "OTP",
-    "loginButtonText": "Login",
-    "loginError": "Could not log you in. Try again."
+    "loginButtonText": "Login"
   },
   "register": {
     "formTitle": "Your Details",
