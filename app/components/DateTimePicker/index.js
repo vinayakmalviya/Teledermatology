@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { View } from 'react-native';
 import { useField } from 'formik';
 import { Text, TextInput, TouchableRipple } from 'react-native-paper';
-import DateTimePicker from '@react-native-community/datetimepicker';
+import DateTimePickerModal from 'react-native-modal-datetime-picker';
 
 import Label from '../Typography/Label';
 
@@ -34,13 +34,15 @@ export default function ({
 
   const handleOpen = useCallback(() => setShowPicker(true), []);
 
-  const handleChange = useCallback(
-    async (_, date) => {
-      setShowPicker(false);
+  const handleCancel = useCallback(() => setShowPicker(false), []);
+
+  const handleConfirm = useCallback(
+    (date) => {
+      handleCancel();
       setTouched(true);
-      date && setValue(date);
+      setValue(date);
     },
-    [setTouched, setValue],
+    [handleCancel, setTouched, setValue],
   );
 
   const renderInputText = useCallback(
@@ -73,14 +75,14 @@ export default function ({
           render={renderInputText}
         />
       </View>
-      {showPicker && (
-        <DateTimePicker
-          value={value}
-          mode={mode}
-          onChange={handleChange}
-          {...props}
-        />
-      )}
+      <DateTimePickerModal
+        isVisible={showPicker}
+        date={value}
+        mode={mode}
+        onConfirm={handleConfirm}
+        onCancel={handleCancel}
+        {...props}
+      />
     </>
   );
 }
