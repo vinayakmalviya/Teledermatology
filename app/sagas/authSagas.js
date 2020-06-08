@@ -9,6 +9,7 @@ import {
   PHONE_COMPLETE,
   NEW_REGISTER,
   AUTH_COMPLETE,
+  LOAD_COMPLETE,
 } from '../actions/authActions';
 
 import errorTypes from '../constants/errorTypes';
@@ -74,6 +75,49 @@ const otpAuth = (authProvider, otp) =>
         otpError: { type: firebaseErrorMap[err.code] },
       };
     });
+
+function* loadUserDataSaga(action) {
+  try {
+    const auth = yield select((state) => state.authReducer.auth);
+
+    const user = auth.currentUser;
+
+    if (user) {
+      API.defaults.headers.common.authtoken = yield call(retrieveToken, auth);
+
+      const { uid } = user;
+
+      const { response, error } = yield call(
+        requestAPI,
+        '/patient/login',
+        'POST',
+        { _id: uid },
+      );
+
+      if (error) {
+        yield call(rejectPromiseAction, action, error);
+      } else if (response) {
+        if (response.new) {
+          yield call(rejectPromiseAction, action, {});
+        } else {
+          yield put({
+            type: LOAD_COMPLETE,
+            payload: { user: { ...response.user } },
+          });
+          yield call(resolvePromiseAction, action, {});
+        }
+      }
+    } else {
+      yield call(rejectPromiseAction, action, {});
+    }
+  } catch (err) {
+    console.log(err);
+    yield call(rejectPromiseAction, action, {
+      type: errorTypes.internalError,
+      details: err.message || {},
+    });
+  }
+}
 
 function* loginWithPhoneSaga(action) {
   try {
@@ -186,4 +230,4 @@ function* registerSaga(action) {
   }
 }
 
-export { loginWithPhoneSaga, otpSaga, registerSaga };
+export { loadUserDataSaga, loginWithPhoneSaga, otpSaga, registerSaga };

@@ -1,4 +1,5 @@
 import { SET_LANGUAGE, APP_LOADED } from '../actions/localeActions';
+import { SET_LOADED } from '../actions/authActions';
 
 const initialState = {
   languageLoaded: false,

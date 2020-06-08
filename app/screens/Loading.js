@@ -10,7 +10,11 @@ import initializeTranslations from '../locales/initialize';
 import { ScreenWrapper } from '../components';
 import { loadingStyles } from './styles';
 
-import { setAuthAction } from '../actions/authActions';
+import {
+  setAuthAction,
+  setUserDataLoadedAction,
+  loadUserDataAction,
+} from '../actions/authActions';
 import {
   setLanguageAction,
   setAppLoadedAction,
@@ -19,8 +23,11 @@ import {
 const LoadingScreen = ({
   authLoaded,
   languageLoaded,
+  userDataLoaded,
   setAuth,
   setLanguage,
+  loadUserData,
+  setUserDataLoaded,
   setAppLoaded,
 }) => {
   const styles = useMemo(loadingStyles(), []);
@@ -57,12 +64,15 @@ LoadingScreen.propTypes = {
 const mapStateToProps = (state) => ({
   authLoaded: state.authReducer.authLoaded,
   languageLoaded: state.localeReducer.languageLoaded,
+  userDataLoaded: state.authReducer.userDataLoaded,
 });
 
 const mapDispatchToProps = (dispatch) => ({
   setAuth: (payload) => dispatch(setAuthAction(payload)),
   setLanguage: (payload) => dispatch(setLanguageAction(payload)),
   setAppLoaded: () => dispatch(setAppLoadedAction()),
+  loadUserData: () => dispatch(loadUserDataAction()),
+  setUserDataLoaded: () => dispatch(setUserDataLoadedAction()),
 });
 
 export default connect(mapStateToProps, mapDispatchToProps)(LoadingScreen);

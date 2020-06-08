@@ -1,9 +1,10 @@
 import {
   SET_AUTH,
   PHONE_COMPLETE,
-  OTP_COMPLETE,
   NEW_REGISTER,
   AUTH_COMPLETE,
+  LOAD_COMPLETE,
+  SET_LOADED,
 } from '../actions/authActions';
 
 const initialState = {
@@ -11,6 +12,7 @@ const initialState = {
   auth: {},
   userLoggedIn: false,
   userRegistered: false,
+  userDataLoaded: false,
   authState: {},
   userData: {},
 };
@@ -48,11 +50,27 @@ const reducer = (state = initialState, action) => {
           phoneNumber: action.payload.phoneNumber,
         },
       };
+    case LOAD_COMPLETE:
+      return {
+        ...state,
+        userLoggedIn: true,
+        userRegistered: true,
+        userData: {
+          ...state.userData,
+          ...action.payload.user,
+        },
+      };
+    case SET_LOADED:
+      return {
+        ...state,
+        userDataLoaded: true,
+      };
     case AUTH_COMPLETE:
       return {
         ...state,
         userLoggedIn: true,
         userRegistered: true,
+        userDataLoaded: true,
         userData: {
           ...state.userData,
           ...action.payload.user,
