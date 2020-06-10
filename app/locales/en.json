@@ -32,7 +32,7 @@
     "INVALID_OTP": "The OTP is invalid.",
     "MISSING_OTP": "Please enter the OTP.",
     "INVALID_FIELD": "Invalid values passed.",
-    "NETWORK_ERROR": "Could not connect to the server.",
+    "NETWORK_ERROR": "Could not connect to the internet.",
     "SERVER_ERROR": "Something went wrong with the server.",
     "CAPTCHA_FAIL": "Something went wrong, try again.",
     "INTERNAL_ERROR": "Something went wrong, try again.",

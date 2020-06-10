@@ -1,14 +1,17 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
 import { View } from 'react-native';
 import { ActivityIndicator } from 'react-native-paper';
 import { connect } from 'react-redux';
 
 import auth from '@react-native-firebase/auth';
-import initializeTranslations from '../locales/initialize';
 
-import { ScreenWrapper } from '../components';
 import { loadingStyles } from './styles';
+import { ScreenWrapper } from '../components';
+
+import useSnackbar from '../hooks/useSnackbar';
+import initializeTranslations from '../locales/initialize';
+import translate from '../locales/translate';
 
 import {
   setAuthAction,
@@ -24,13 +27,15 @@ const LoadingScreen = ({
   authLoaded,
   languageLoaded,
   userDataLoaded,
+  loadUserData,
   setAuth,
   setLanguage,
-  loadUserData,
   setUserDataLoaded,
   setAppLoaded,
 }) => {
   const styles = useMemo(loadingStyles(), []);
+  const { Snackbar, showSnackbar } = useSnackbar();
+  const [retries, setRetries] = useState(0);
 
   useEffect(() => {
     setAuth(auth());
@@ -41,14 +46,35 @@ const LoadingScreen = ({
   }, [setLanguage]);
 
   useEffect(() => {
-    authLoaded && languageLoaded && setAppLoaded();
-  }, [authLoaded, languageLoaded, setAppLoaded]);
+    languageLoaded &&
+      authLoaded &&
+      loadUserData()
+        .then(setUserDataLoaded)
+        .catch(({ type }) => {
+          showSnackbar(translate(`error.${type}`));
+          setTimeout(() => setRetries((oldRetries) => oldRetries + 1), 3000);
+        });
+  }, [
+    authLoaded,
+    languageLoaded,
+    setLanguage,
+    setAuth,
+    loadUserData,
+    setUserDataLoaded,
+    showSnackbar,
+    retries,
+  ]);
+
+  useEffect(() => {
+    authLoaded && languageLoaded && userDataLoaded && setAppLoaded();
+  }, [authLoaded, languageLoaded, userDataLoaded, setAppLoaded]);
 
   return (
     <ScreenWrapper>
       <View style={styles.container}>
         <ActivityIndicator size="large" />
       </View>
+      <Snackbar />
     </ScreenWrapper>
   );
 };
@@ -56,8 +82,11 @@ const LoadingScreen = ({
 LoadingScreen.propTypes = {
   authLoaded: PropTypes.bool.isRequired,
   languageLoaded: PropTypes.bool.isRequired,
+  userDataLoaded: PropTypes.bool.isRequired,
+  loadUserData: PropTypes.func.isRequired,
   setAuth: PropTypes.func.isRequired,
   setLanguage: PropTypes.func.isRequired,
+  setUserDataLoaded: PropTypes.func.isRequired,
   setAppLoaded: PropTypes.func.isRequired,
 };
 
