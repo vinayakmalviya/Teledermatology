@@ -1,3 +1,5 @@
+import { createPromiseAction } from '@adobe/redux-saga-promise';
+
 export const SET_LANGUAGE = 'SET_LANGUAGE';
 export const APP_LOADED = 'APP_LOADED';
 
@@ -8,6 +10,4 @@ export const setLanguageAction = (language) => ({
   },
 });
 
-export const setAppLoadedAction = () => ({
-  type: APP_LOADED,
-});
+export const setAppLoadedAction = createPromiseAction('APP_LOADED');

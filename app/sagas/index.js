@@ -1,6 +1,8 @@
 import { takeEvery } from 'redux-saga/effects';
 
 import {
+  authLoadedSaga,
+  appLoadedSaga,
   loadUserDataSaga,
   loginWithPhoneSaga,
   otpSaga,
@@ -8,6 +10,8 @@ import {
 } from './authSagas';
 
 export default function* rootSaga() {
+  yield takeEvery('SET_AUTH.TRIGGER', authLoadedSaga);
+  yield takeEvery('APP_LOADED.TRIGGER', appLoadedSaga);
   yield takeEvery('LOAD_USER_DATA.TRIGGER', loadUserDataSaga);
   yield takeEvery('PHONE_LOGIN.TRIGGER', loginWithPhoneSaga);
   yield takeEvery('OTP_CONFIRM.TRIGGER', otpSaga);

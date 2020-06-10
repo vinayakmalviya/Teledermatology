@@ -9,12 +9,7 @@ export const LOAD_COMPLETE = 'LOAD_COMPLETE';
 export const AUTH_COMPLETE = 'AUTH_COMPLETE';
 export const AUTH_FAIL = 'AUTH_FAIL';
 
-export const setAuthAction = (auth) => ({
-  type: SET_AUTH,
-  payload: {
-    auth,
-  },
-});
+export const setAuthAction = createPromiseAction('SET_AUTH');
 
 export const setUserDataLoadedAction = () => ({
   type: SET_LOADED,

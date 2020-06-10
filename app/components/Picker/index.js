@@ -38,7 +38,7 @@ export default function ({
         ))}
       </Picker>
     ),
-    [value, items, handleValueChange],
+    [value, items, handleValueChange, disabled],
   );
 
   return (

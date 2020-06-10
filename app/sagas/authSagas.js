@@ -6,6 +6,7 @@ import {
 
 import API from '../config/API';
 import {
+  SET_AUTH,
   PHONE_COMPLETE,
   NEW_REGISTER,
   AUTH_COMPLETE,
@@ -14,6 +15,7 @@ import {
 
 import errorTypes from '../constants/errorTypes';
 import defaultDict from '../helpers/defaultDict';
+import { APP_LOADED } from '../actions/localeActions';
 
 const responseCodeErrorMap = defaultDict(
   {
@@ -76,6 +78,42 @@ const otpAuth = (authProvider, otp) =>
       };
     });
 
+function* authLoadedSaga(action) {
+  try {
+    const auth = action.payload;
+
+    yield put({ type: SET_AUTH, payload: { auth } });
+
+    yield call(resolvePromiseAction, action, {});
+  } catch (err) {
+    console.log(err);
+    yield call(rejectPromiseAction, action, {
+      type: errorTypes.COMMON.INTERNAL_ERROR,
+    });
+  }
+}
+
+function* appLoadedSaga(action) {
+  try {
+    const { authLoaded, auth } = yield select((state) => ({
+      authLoaded: state.authReducer.authLoaded,
+      auth: state.authReducer.auth,
+    }));
+
+    if (authLoaded && auth) {
+      yield put({ type: APP_LOADED });
+      yield call(resolvePromiseAction, action, {});
+    } else {
+      yield call(rejectPromiseAction, action, {});
+    }
+  } catch (err) {
+    console.log(err);
+    yield call(rejectPromiseAction, action, {
+      type: errorTypes.COMMON.INTERNAL_ERROR,
+    });
+  }
+}
+
 function* loadUserDataSaga(action) {
   try {
     const auth = yield select((state) => state.authReducer.auth);
@@ -113,8 +151,7 @@ function* loadUserDataSaga(action) {
   } catch (err) {
     console.log(err);
     yield call(rejectPromiseAction, action, {
-      type: errorTypes.internalError,
-      details: err.message || {},
+      type: errorTypes.COMMON.INTERNAL_ERROR,
     });
   }
 }
@@ -136,8 +173,7 @@ function* loginWithPhoneSaga(action) {
   } catch (err) {
     console.log(err);
     yield call(rejectPromiseAction, action, {
-      type: errorTypes.internalError,
-      details: err.message || {},
+      type: errorTypes.COMMON.INTERNAL_ERROR,
     });
   }
 }
@@ -193,8 +229,7 @@ function* otpSaga(action) {
   } catch (err) {
     console.log(err);
     yield call(rejectPromiseAction, action, {
-      type: errorTypes.internalError,
-      details: err.message || {},
+      type: errorTypes.COMMON.INTERNAL_ERROR,
     });
   }
 }
@@ -224,10 +259,16 @@ function* registerSaga(action) {
   } catch (err) {
     console.log(err);
     yield call(rejectPromiseAction, action, {
-      type: errorTypes.internalError,
-      details: err.message || {},
+      type: errorTypes.COMMON.INTERNAL_ERROR,
     });
   }
 }
 
-export { loadUserDataSaga, loginWithPhoneSaga, otpSaga, registerSaga };
+export {
+  authLoadedSaga,
+  appLoadedSaga,
+  loadUserDataSaga,
+  loginWithPhoneSaga,
+  otpSaga,
+  registerSaga,
+};
