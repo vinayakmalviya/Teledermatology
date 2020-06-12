@@ -136,7 +136,7 @@ function* loadUserDataSaga(action) {
         yield call(rejectPromiseAction, action, error);
       } else if (response) {
         if (response.new) {
-          yield call(rejectPromiseAction, action, {});
+          yield call(resolvePromiseAction, action, {});
         } else {
           yield put({
             type: LOAD_COMPLETE,
@@ -146,7 +146,7 @@ function* loadUserDataSaga(action) {
         }
       }
     } else {
-      yield call(rejectPromiseAction, action, {});
+      yield call(resolvePromiseAction, action, {});
     }
   } catch (err) {
     console.log(err);
