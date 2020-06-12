@@ -1,7 +1,7 @@
 import React from 'react';
-import {Title} from 'react-native-paper';
+import { Title } from 'react-native-paper';
 
-export default function ({children}) {
+export default function ({ children, style }) {
   return (
     <Title
       style={{
@@ -9,6 +9,7 @@ export default function ({children}) {
         lineHeight: 32,
         marginVertical: 8,
         color: '#3F3D56',
+        ...style,
       }}>
       {children}
     </Title>
