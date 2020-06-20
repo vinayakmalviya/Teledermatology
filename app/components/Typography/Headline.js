@@ -1,14 +1,18 @@
 import React from 'react';
-import { Headline } from 'react-native-paper';
+import { Headline, useTheme } from 'react-native-paper';
 
 export default function ({ children, style }) {
+  const theme = useTheme();
+
   return (
     <Headline
       style={{
         fontSize: 28,
-        lineHeight: 48,
-        fontWeight: '700',
+        lineHeight: 36,
+        marginVertical: 8,
+        letterSpacing: -0.5,
         color: '#696969',
+        ...theme.fonts.medium,
         ...style,
       }}>
       {children}
