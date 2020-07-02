@@ -4,6 +4,7 @@ import Tagline from './Typography/Tagline';
 import Headline from './Typography/Headline';
 import Subheading from './Typography/Subheading';
 import Label from './Typography/Label';
+import Caption from './Typography/Caption';
 import Button from './Button';
 import TextInput from './TextInput';
 import Picker from './Picker';
@@ -17,6 +18,7 @@ export {
   Headline,
   Subheading,
   Label,
+  Caption,
   Button,
   TextInput,
   Picker,
