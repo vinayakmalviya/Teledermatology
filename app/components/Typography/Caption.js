@@ -10,7 +10,7 @@ export default function ({ children, style }) {
         fontSize: 16,
         lineHeight: 24,
         letterSpacing: 0,
-        color: '#aaaaaa',
+        color: theme.colors.grey,
         ...theme.fonts.regular,
         ...style,
       }}>

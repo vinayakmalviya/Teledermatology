@@ -10,6 +10,10 @@ import TextInput from './TextInput';
 import Picker from './Picker';
 import DateTimePicker from './DateTimePicker';
 import ChippedTextInput from './ChippedTextInput';
+import Chip from './Chip';
+import Appbar from './Appbar';
+import Loader from './Loader';
+import AppointmentCard from './AppointmentCard';
 
 export {
   ScreenWrapper,
@@ -24,4 +28,8 @@ export {
   Picker,
   DateTimePicker,
   ChippedTextInput,
+  Chip,
+  Appbar,
+  Loader,
+  AppointmentCard,
 };

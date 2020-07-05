@@ -12,7 +12,7 @@ export default function ({ children, style }) {
         marginBottom: 0,
         marginTop: 8,
         marginHorizontal: 8,
-        color: '#B2B2B2',
+        color: theme.colors.greyLight,
         letterSpacing: -0.5,
         ...theme.fonts.medium,
         ...style,
