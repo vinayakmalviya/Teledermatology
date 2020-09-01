@@ -5,7 +5,7 @@ import { useTheme } from 'react-native-paper';
 
 import Appbar from '../Appbar';
 
-const HEADER_HEIGHT = 56;
+export const HEADER_HEIGHT = 56;
 
 const {
   Value,
@@ -19,7 +19,7 @@ const {
 
 const ScreenWrapper = ({
   children,
-  scrolling = true,
+  noScroll = false,
   statusBarColor,
   header,
   renderHeader,
@@ -72,7 +72,7 @@ const ScreenWrapper = ({
         </View>
       )}
       {renderHeader && renderHeader()}
-      {scrolling ? (
+      {!noScroll ? (
         <ScrollView
           overScrollMode="never"
           keyboardShouldPersistTaps="handled"
@@ -80,15 +80,17 @@ const ScreenWrapper = ({
             flexGrow: 1,
             backgroundColor: theme.colors.background,
             ...style,
-            paddingTop: style
-              ? style.paddingTop
-                ? style.paddingTop + HEADER_HEIGHT
-                : style.paddingVertical
-                ? style.paddingVertical + HEADER_HEIGHT
-                : style.padding
-                ? style.padding + HEADER_HEIGHT
-                : HEADER_HEIGHT
-              : HEADER_HEIGHT,
+            ...(!!header && {
+              paddingTop: style
+                ? style.paddingTop
+                  ? style.paddingTop + HEADER_HEIGHT
+                  : style.paddingVertical
+                  ? style.paddingVertical + HEADER_HEIGHT
+                  : style.padding
+                  ? style.padding + HEADER_HEIGHT
+                  : HEADER_HEIGHT
+                : HEADER_HEIGHT,
+            }),
           }}
           onScroll={Animated.event([
             {
