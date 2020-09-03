@@ -28,10 +28,10 @@ const AppointmentCard = memo(({ id, doctor, status, date, time = null }) => {
       theme={{ roundness: 8 }}>
       <Card.Title
         left={(props) => (
-          <Avatar.Image {...props} source={{ uri: doctor.profile_pic }} />
+          <Avatar.Image {...props} source={{ uri: doctor.profilePic }} />
         )}
         title={doctor.name}
-        subtitle={`${doctor.institution}, ${doctor.post}`}
+        subtitle={`${doctor.hospital}, ${doctor.department}`}
       />
       <Divider />
       <View style={{ padding: 12 }}>
@@ -40,7 +40,8 @@ const AppointmentCard = memo(({ id, doctor, status, date, time = null }) => {
           <Text
             style={{
               ...theme.fonts.medium,
-              color: theme.colors.status[status],
+              color: theme.colors.status[status.toUpperCase()],
+              textTransform: 'uppercase',
             }}>
             {status}
           </Text>
@@ -48,9 +49,7 @@ const AppointmentCard = memo(({ id, doctor, status, date, time = null }) => {
         <Text>
           Date:{' '}
           <Text style={{ ...theme.fonts.medium }}>
-            {`${date.getDate()} ${monthNames[date.getMonth()]}${
-              !time ? '' : `, ${time}`
-            }`}
+            {`${date}${!time ? '' : `, ${time}`}`}
           </Text>
         </Text>
       </View>

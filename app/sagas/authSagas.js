@@ -12,20 +12,11 @@ import {
   AUTH_COMPLETE,
   LOAD_COMPLETE,
 } from '../actions/authActions';
+import { APP_LOADED } from '../actions/localeActions';
 
 import errorTypes from '../constants/errorTypes';
 import defaultDict from '../helpers/defaultDict';
-import { APP_LOADED } from '../actions/localeActions';
-
-const responseCodeErrorMap = defaultDict(
-  {
-    404: errorTypes.COMMON.INTERNAL_ERROR,
-    500: errorTypes.COMMON.SERVER_ERROR,
-    422: errorTypes.COMMON.INVALID_REQUEST,
-    400: errorTypes.COMMON.INTERNAL_ERROR,
-  },
-  errorTypes.COMMON.NETWORK_ERROR,
-);
+import requestAPI from '../helpers/requestAPI';
 
 const firebaseErrorMap = defaultDict(
   {
@@ -39,22 +30,6 @@ const firebaseErrorMap = defaultDict(
   errorTypes.COMMON.INTERNAL_ERROR,
 );
 
-const requestAPI = (route, request, payload) =>
-  API({
-    url: route,
-    method: request,
-    data: payload,
-  })
-    .then((response) => ({ response: response.data, error: null }))
-    .catch((err) => {
-      const { status = {} } = err.response || {};
-
-      return {
-        response: null,
-        error: { type: responseCodeErrorMap[status] },
-      };
-    });
-
 const retrieveToken = (authProvider) =>
   authProvider.currentUser.getIdToken(true);
 
@@ -63,7 +38,10 @@ const phoneAuth = (authProvider, phoneNumber) =>
     .signInWithPhoneNumber(phoneNumber)
     .then((confirmation) => ({ confirmation, error: null }))
     .catch((err) => {
-      return { confirm: null, error: { type: firebaseErrorMap[err.code] } };
+      return {
+        confirm: null,
+        error: { type: firebaseErrorMap[err.code], err },
+      };
     });
 
 const otpAuth = (authProvider, otp) =>
@@ -74,9 +52,20 @@ const otpAuth = (authProvider, otp) =>
       return {
         phoneNumber: null,
         uid: null,
-        otpError: { type: firebaseErrorMap[err.code] },
+        otpError: { type: firebaseErrorMap[err.code], err },
       };
     });
+
+/* const authState = (authProvider) =>
+  authProvider.onAuthStateChanged((user) => {
+    if (user) {
+      console.log('Idhar aaya');
+      return { user, error: null };
+    } else {
+      console.log('Udhar gaya');
+      return { user: null, error: true };
+    }
+  }); */
 
 function* authLoadedSaga(action) {
   try {
@@ -164,6 +153,8 @@ function* loginWithPhoneSaga(action) {
 
     const { confirmation, error } = yield call(phoneAuth, auth, phoneNumber);
 
+    console.log(error);
+
     if (error) {
       yield call(rejectPromiseAction, action, error);
     } else if (confirmation) {
@@ -187,11 +178,17 @@ function* otpSaga(action) {
       auth: state.authReducer.auth,
     }));
 
+    /* const auths = yield call(authState, auth);
+
+    console.log(auths); */
+
     const { phoneNumber, uid, otpError } = yield call(
       otpAuth,
       confirmation,
       otp,
     );
+
+    console.log(otpError);
 
     if (otpError) {
       yield call(rejectPromiseAction, action, otpError);
