@@ -25,8 +25,6 @@ const HomeScreen = ({
   const theme = useTheme();
   const { width } = useScreenDimensions();
 
-  console.log(doctors);
-
   const header = useMemo(
     () => ({
       title: 'Home',
@@ -93,7 +91,7 @@ const HomeScreen = ({
                 <View style={{ paddingVertical: 6 }}>
                   {appointments.map(({ id, doctorID, ...appointment }) => {
                     const doctor = doctors.find((d) => d._id === doctorID);
-                    console.log(doctor);
+
                     return (
                       <AppointmentCard
                         key={id}

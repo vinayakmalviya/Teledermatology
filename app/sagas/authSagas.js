@@ -1,4 +1,5 @@
-import { put, call, select } from 'redux-saga/effects';
+import { eventChannel } from 'redux-saga';
+import { put, call, select, take } from 'redux-saga/effects';
 import {
   resolvePromiseAction,
   rejectPromiseAction,
@@ -56,16 +57,17 @@ const otpAuth = (authProvider, otp) =>
       };
     });
 
-/* const authState = (authProvider) =>
-  authProvider.onAuthStateChanged((user) => {
-    if (user) {
-      console.log('Idhar aaya');
-      return { user, error: null };
-    } else {
-      console.log('Udhar gaya');
-      return { user: null, error: true };
-    }
-  }); */
+const authChannelCreator = (authProvider) => {
+  const listener = eventChannel((emit) => {
+    const unsubscribe = authProvider.onAuthStateChanged((user) =>
+      emit({ user }),
+    );
+
+    return unsubscribe;
+  });
+
+  return listener;
+};
 
 function* authLoadedSaga(action) {
   try {
@@ -153,8 +155,6 @@ function* loginWithPhoneSaga(action) {
 
     const { confirmation, error } = yield call(phoneAuth, auth, phoneNumber);
 
-    console.log(error);
-
     if (error) {
       yield call(rejectPromiseAction, action, error);
     } else if (confirmation) {
@@ -178,22 +178,14 @@ function* otpSaga(action) {
       auth: state.authReducer.auth,
     }));
 
-    /* const auths = yield call(authState, auth);
+    const authChannel = yield call(authChannelCreator, auth);
 
-    console.log(auths); */
+    const authAuto = yield take(authChannel);
 
-    const { phoneNumber, uid, otpError } = yield call(
-      otpAuth,
-      confirmation,
-      otp,
-    );
-
-    console.log(otpError);
-
-    if (otpError) {
-      yield call(rejectPromiseAction, action, otpError);
-    } else if (phoneNumber && uid) {
+    if (authAuto.user) {
       API.defaults.headers.common.authtoken = yield call(retrieveToken, auth);
+
+      const { uid, phoneNumber } = auth.currentUser;
 
       const { response, error } = yield call(
         requestAPI,
@@ -222,6 +214,50 @@ function* otpSaga(action) {
           });
         }
       }
+
+      authChannel.close();
+    } else {
+      const { phoneNumber, uid, otpError } = yield call(
+        otpAuth,
+        confirmation,
+        otp,
+      );
+
+      if (otpError) {
+        yield call(rejectPromiseAction, action, otpError);
+      } else if (phoneNumber && uid) {
+        API.defaults.headers.common.authtoken = yield call(retrieveToken, auth);
+
+        const { response, error } = yield call(
+          requestAPI,
+          '/patient/login',
+          'POST',
+          { _id: uid },
+        );
+
+        if (error) {
+          yield call(rejectPromiseAction, action, error);
+        } else if (response) {
+          if (response.new) {
+            yield put({ type: NEW_REGISTER, payload: { uid, phoneNumber } });
+            yield call(resolvePromiseAction, action, {
+              ...response,
+              navigate: 'RegisterScreen',
+            });
+          } else {
+            yield put({
+              type: AUTH_COMPLETE,
+              payload: { user: { ...response.user } },
+            });
+            yield call(resolvePromiseAction, action, {
+              new: false,
+              navigate: 'HomeScreen',
+            });
+          }
+        }
+      }
+
+      authChannel.close();
     }
   } catch (err) {
     console.log(err);
