@@ -16,19 +16,24 @@ const Navigator = ({
   appLoaded = false,
   userLoggedIn = false,
   userRegistered = false,
+  isDoctor = false,
 }) => (
   <NavigationContainer>
     {!appLoaded ? (
       <LoadingScreen />
     ) : !userLoggedIn ? (
-      <Stack.Navigator headerMode="None">
+      <Stack.Navigator headerMode="none">
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="LoginOTP" component={LoginOTPScreen} />
       </Stack.Navigator>
     ) : !userRegistered ? (
       <RegisterScreen />
+    ) : !isDoctor ? (
+      <Stack.Navigator headerMode="none">
+        <Stack.Screen name="Home" component={HomeScreen} />
+      </Stack.Navigator>
     ) : (
-      <HomeScreen />
+      <></>
     )}
   </NavigationContainer>
 );
@@ -37,6 +42,7 @@ Navigator.propTypes = {
   appLoaded: PropTypes.bool.isRequired,
   userLoggedIn: PropTypes.bool.isRequired,
   userRegistered: PropTypes.bool.isRequired,
+  isDoctor: PropTypes.bool.isRequired,
 };
 
 const mapStateToProps = (state) => ({
