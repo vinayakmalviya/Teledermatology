@@ -118,7 +118,7 @@ function* loadUserDataSaga(action) {
 
       const { response, error } = yield call(
         requestAPI,
-        '/patient/login',
+        '/common/login',
         'POST',
         { _id: uid },
       );
@@ -131,7 +131,7 @@ function* loadUserDataSaga(action) {
         } else {
           yield put({
             type: LOAD_COMPLETE,
-            payload: { user: { ...response.user } },
+            payload: { user: response.user, isDoctor: response.isDoctor },
           });
           yield call(resolvePromiseAction, action, {});
         }
@@ -189,7 +189,7 @@ function* otpSaga(action) {
 
       const { response, error } = yield call(
         requestAPI,
-        '/patient/login',
+        '/common/login',
         'POST',
         { _id: uid },
       );
@@ -206,7 +206,7 @@ function* otpSaga(action) {
         } else {
           yield put({
             type: AUTH_COMPLETE,
-            payload: { user: { ...response.user } },
+            payload: { user: response.user, isDoctor: response.isDoctor },
           });
           yield call(resolvePromiseAction, action, {
             new: false,
@@ -230,7 +230,7 @@ function* otpSaga(action) {
 
         const { response, error } = yield call(
           requestAPI,
-          '/patient/login',
+          '/common/login',
           'POST',
           { _id: uid },
         );
@@ -247,7 +247,7 @@ function* otpSaga(action) {
           } else {
             yield put({
               type: AUTH_COMPLETE,
-              payload: { user: { ...response.user } },
+              payload: { user: response.user, isDoctor: response.isDoctor },
             });
             yield call(resolvePromiseAction, action, {
               new: false,

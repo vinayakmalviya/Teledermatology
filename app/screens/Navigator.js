@@ -49,6 +49,7 @@ const mapStateToProps = (state) => ({
   appLoaded: state.localeReducer.appLoaded,
   userLoggedIn: state.authReducer.userLoggedIn,
   userRegistered: state.authReducer.userRegistered,
+  isDoctor: state.authReducer.isDoctor,
 });
 
 export default connect(mapStateToProps)(Navigator);

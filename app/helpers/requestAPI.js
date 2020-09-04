@@ -24,6 +24,6 @@ export default (route, request, payload) =>
 
       return {
         response: null,
-        error: { type: responseCodeErrorMap[status] },
+        error: { type: responseCodeErrorMap[status], err },
       };
     });
