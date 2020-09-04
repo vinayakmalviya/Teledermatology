@@ -2,21 +2,6 @@ import React, { memo } from 'react';
 import { View } from 'react-native';
 import { Card, Avatar, Text, Divider, useTheme } from 'react-native-paper';
 
-const monthNames = [
-  'JAN',
-  'FEB',
-  'MAR',
-  'APR',
-  'MAY',
-  'JUN',
-  'JUL',
-  'AUG',
-  'SEP',
-  'OCT',
-  'NOV',
-  'DEC',
-];
-
 const AppointmentCard = memo(({ id, doctor, status, date, time = null }) => {
   const theme = useTheme();
   return (
