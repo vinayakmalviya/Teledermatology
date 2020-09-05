@@ -8,7 +8,7 @@ import {
   otpSaga,
   registerSaga,
 } from './authSagas';
-import { loadPatientDataSaga } from './infoSagas';
+import { loadPatientDataSaga, loadDoctorDataSaga } from './infoSagas';
 
 export default function* rootSaga() {
   yield takeEvery('SET_AUTH.TRIGGER', authLoadedSaga);
@@ -18,4 +18,5 @@ export default function* rootSaga() {
   yield takeEvery('OTP_CONFIRM.TRIGGER', otpSaga);
   yield takeEvery('REGISTER_USER.TRIGGER', registerSaga);
   yield takeEvery('LOAD_PATIENT_DATA.TRIGGER', loadPatientDataSaga);
+  yield takeEvery('LOAD_DOCTOR_DATA.TRIGGER', loadDoctorDataSaga);
 }

@@ -1,4 +1,7 @@
-import { PATIENT_DATA_LOADED } from '../actions/infoActions';
+import {
+  PATIENT_DATA_LOADED,
+  DOCTOR_DATA_LOADED,
+} from '../actions/infoActions';
 
 const initialState = {
   dataLoaded: false,
@@ -13,7 +16,12 @@ const reducer = (state = initialState, action) => {
         ...state,
         dataLoaded: true,
         appointments: action.payload.appointments,
-        doctors: action.payload.doctors,
+      };
+    case DOCTOR_DATA_LOADED:
+      return {
+        ...state,
+        dataLoaded: true,
+        appointments: action.payload.appointments,
       };
     default:
       return state;

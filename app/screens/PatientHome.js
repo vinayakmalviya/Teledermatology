@@ -123,7 +123,6 @@ HomeScreen.propTypes = {
 
 const mapStateToProps = (state) => ({
   dataLoaded: state.infoReducer.dataLoaded,
-  doctors: state.infoReducer.doctors,
   appointments: state.infoReducer.appointments,
 });
 

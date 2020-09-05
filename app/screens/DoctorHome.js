@@ -7,6 +7,7 @@ import { ScreenWrapper, Caption, Loader } from '../components';
 import EmptyIllustration from '../../assets/illustrations/EmptyIllustration.svg';
 
 import useScreenDimensions from '../hooks/useScreenDimensions';
+import { loadDoctorDataAction } from '../actions/infoActions';
 
 const HomeScreen = ({ dataLoaded = true, loadData }) => {
   const { width } = useScreenDimensions();
@@ -65,8 +66,13 @@ HomeScreen.propTypes = {
   ).isRequired,
 };
 
-const mapStateToProps = () => ({});
+const mapStateToProps = (state) => ({
+  dataLoaded: state.infoReducer.dataLoaded,
+  appointments: state.infoReducer.appointments,
+});
 
-const mapDispatchToProps = () => ({});
+const mapDispatchToProps = (dispatch) => ({
+  loadData: () => dispatch(loadDoctorDataAction()),
+});
 
 export default connect(mapStateToProps, mapDispatchToProps)(HomeScreen);
