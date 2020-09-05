@@ -17,12 +17,7 @@ import EmptyIllustration from '../../assets/illustrations/EmptyIllustration.svg'
 import useScreenDimensions from '../hooks/useScreenDimensions';
 import { loadPatientDataAction } from '../actions/infoActions';
 
-const HomeScreen = ({
-  dataLoaded = true,
-  doctors = [],
-  appointments = [],
-  loadData,
-}) => {
+const HomeScreen = ({ dataLoaded = true, appointments = [], loadData }) => {
   const theme = useTheme();
   const { width } = useScreenDimensions();
 
@@ -90,15 +85,9 @@ const HomeScreen = ({
               <>
                 <Subheading>Upcoming Appointments</Subheading>
                 <View style={{ paddingVertical: 6 }}>
-                  {appointments.map(({ _id, doctorID, ...appointment }) => {
-                    const doctor = doctors.find((d) => d._id === doctorID);
-
-                    return (
-                      <AppointmentCard
-                        {...{ key: _id, _id, doctor, ...appointment }}
-                      />
-                    );
-                  })}
+                  {appointments.map(({ _id, ...appointment }) => (
+                    <AppointmentCard {...{ key: _id, _id, ...appointment }} />
+                  ))}
                 </View>
               </>
             )}
@@ -113,26 +102,23 @@ const HomeScreen = ({
 };
 
 HomeScreen.propTypes = {
+  loadData: PropTypes.func.isRequired,
   dataLoaded: PropTypes.bool.isRequired,
   appointments: PropTypes.arrayOf(
     PropTypes.shape({
       _id: PropTypes.string.isRequired,
-      doctorID: PropTypes.string.isRequired,
+      doctorData: PropTypes.shape({
+        _id: PropTypes.string.isRequired,
+        name: PropTypes.string.isRequired,
+        hospital: PropTypes.string.isRequired,
+        department: PropTypes.string.isRequired,
+        profilePic: PropTypes.string.isRequired,
+      }).isRequired,
       status: PropTypes.string.isRequired,
       date: PropTypes.string.isRequired,
       time: PropTypes.string,
     }),
   ).isRequired,
-  doctors: PropTypes.arrayOf(
-    PropTypes.shape({
-      _id: PropTypes.string.isRequired,
-      name: PropTypes.string.isRequired,
-      hospital: PropTypes.string.isRequired,
-      department: PropTypes.string.isRequired,
-      profilePic: PropTypes.string.isRequired,
-    }),
-  ).isRequired,
-  loadData: PropTypes.func.isRequired,
 };
 
 const mapStateToProps = (state) => ({

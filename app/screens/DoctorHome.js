@@ -46,8 +46,23 @@ const HomeScreen = ({ dataLoaded = true, loadData }) => {
 };
 
 HomeScreen.propTypes = {
-  dataLoaded: PropTypes.bool.isRequired,
   loadData: PropTypes.func.isRequired,
+  dataLoaded: PropTypes.bool.isRequired,
+  appointments: PropTypes.arrayOf(
+    PropTypes.shape({
+      _id: PropTypes.string.isRequired,
+      patientData: PropTypes.shape({
+        _id: PropTypes.string.isRequired,
+        name: PropTypes.string.isRequired,
+        age: PropTypes.number.isRequired,
+        gender: PropTypes.string.isRequired,
+        profilePic: PropTypes.string.isRequired,
+      }).isRequired,
+      status: PropTypes.string.isRequired,
+      date: PropTypes.string.isRequired,
+      time: PropTypes.string,
+    }),
+  ).isRequired,
 };
 
 const mapStateToProps = () => ({});
