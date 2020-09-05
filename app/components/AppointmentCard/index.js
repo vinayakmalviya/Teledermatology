@@ -2,11 +2,10 @@ import React, { memo } from 'react';
 import { View } from 'react-native';
 import { Card, Avatar, Text, Divider, useTheme } from 'react-native-paper';
 
-const AppointmentCard = memo(({ id, doctor, status, date, time = null }) => {
+const AppointmentCard = memo(({ doctor, status, date, time = null }) => {
   const theme = useTheme();
   return (
     <Card
-      key={id}
       style={{
         marginVertical: 4,
       }}
@@ -21,6 +20,12 @@ const AppointmentCard = memo(({ id, doctor, status, date, time = null }) => {
       <Divider />
       <View style={{ padding: 12 }}>
         <Text>
+          Date:{' '}
+          <Text style={{ ...theme.fonts.medium }}>
+            {`${date}${!time ? '' : `, ${time}`}`}
+          </Text>
+        </Text>
+        <Text>
           Status:{' '}
           <Text
             style={{
@@ -29,12 +34,6 @@ const AppointmentCard = memo(({ id, doctor, status, date, time = null }) => {
               textTransform: 'uppercase',
             }}>
             {status}
-          </Text>
-        </Text>
-        <Text>
-          Date:{' '}
-          <Text style={{ ...theme.fonts.medium }}>
-            {`${date}${!time ? '' : `, ${time}`}`}
           </Text>
         </Text>
       </View>

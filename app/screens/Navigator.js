@@ -7,8 +7,11 @@ import { connect } from 'react-redux';
 import LoginScreen from './Login';
 import LoginOTPScreen from './LoginOTP';
 import RegisterScreen from './Register';
-import HomeScreen from './Home';
 import LoadingScreen from './Loading';
+
+import PatientHomeScreen from './PatientHome';
+
+import DoctorHomeScreen from './DoctorHome';
 
 const Stack = createStackNavigator();
 
@@ -30,10 +33,12 @@ const Navigator = ({
       <RegisterScreen />
     ) : !isDoctor ? (
       <Stack.Navigator headerMode="none">
-        <Stack.Screen name="Home" component={HomeScreen} />
+        <Stack.Screen name="Home" component={PatientHomeScreen} />
       </Stack.Navigator>
     ) : (
-      <></>
+      <Stack.Navigator headerMode="none">
+        <Stack.Screen name="Home" component={DoctorHomeScreen} />
+      </Stack.Navigator>
     )}
   </NavigationContainer>
 );

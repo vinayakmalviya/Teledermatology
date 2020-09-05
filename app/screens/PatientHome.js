@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo, useEffect } from 'react';
+import PropTypes from 'prop-types';
 import { View } from 'react-native';
 import { FAB, useTheme } from 'react-native-paper';
 import { connect } from 'react-redux';
@@ -59,7 +60,7 @@ const HomeScreen = ({
   );
 
   useEffect(() => {
-    loadData();
+    loadData && loadData();
   }, [loadData]);
 
   return (
@@ -89,14 +90,12 @@ const HomeScreen = ({
               <>
                 <Subheading>Upcoming Appointments</Subheading>
                 <View style={{ paddingVertical: 6 }}>
-                  {appointments.map(({ id, doctorID, ...appointment }) => {
+                  {appointments.map(({ _id, doctorID, ...appointment }) => {
                     const doctor = doctors.find((d) => d._id === doctorID);
 
                     return (
                       <AppointmentCard
-                        key={id}
-                        {...appointment}
-                        doctor={doctor}
+                        {...{ key: _id, _id, doctor, ...appointment }}
                       />
                     );
                   })}
@@ -111,6 +110,29 @@ const HomeScreen = ({
       </Loader>
     </ScreenWrapper>
   );
+};
+
+HomeScreen.propTypes = {
+  dataLoaded: PropTypes.bool.isRequired,
+  appointments: PropTypes.arrayOf(
+    PropTypes.shape({
+      _id: PropTypes.string.isRequired,
+      doctorID: PropTypes.string.isRequired,
+      status: PropTypes.string.isRequired,
+      date: PropTypes.string.isRequired,
+      time: PropTypes.string,
+    }),
+  ).isRequired,
+  doctors: PropTypes.arrayOf(
+    PropTypes.shape({
+      _id: PropTypes.string.isRequired,
+      name: PropTypes.string.isRequired,
+      hospital: PropTypes.string.isRequired,
+      department: PropTypes.string.isRequired,
+      profilePic: PropTypes.string.isRequired,
+    }),
+  ).isRequired,
+  loadData: PropTypes.func.isRequired,
 };
 
 const mapStateToProps = (state) => ({
