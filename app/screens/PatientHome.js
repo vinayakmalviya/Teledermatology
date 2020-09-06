@@ -17,7 +17,12 @@ import EmptyIllustration from '../../assets/illustrations/EmptyIllustration.svg'
 import useScreenDimensions from '../hooks/useScreenDimensions';
 import { loadPatientDataAction } from '../actions/infoActions';
 
-const HomeScreen = ({ dataLoaded = true, appointments = [], loadData }) => {
+const HomeScreen = ({
+  navigation,
+  dataLoaded = true,
+  loadData,
+  appointments = [],
+}) => {
   const theme = useTheme();
   const { width } = useScreenDimensions();
 
@@ -55,8 +60,12 @@ const HomeScreen = ({ dataLoaded = true, appointments = [], loadData }) => {
   );
 
   useEffect(() => {
-    loadData && loadData();
-  }, [loadData]);
+    const unsubscribe = navigation.addListener('focus', () => {
+      loadData && loadData();
+    });
+
+    return unsubscribe;
+  }, [loadData, navigation]);
 
   return (
     <ScreenWrapper
@@ -91,8 +100,8 @@ const HomeScreen = ({ dataLoaded = true, appointments = [], loadData }) => {
                 </View>
               </>
             )}
-            <Button compact onPress={() => alert('Past Appointments')}>
-              View Past Appointments
+            <Button compact onPress={() => alert('All Appointments')}>
+              View All Appointments
             </Button>
           </>
         )}

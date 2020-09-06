@@ -1,10 +1,34 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { View } from 'react-native';
 import { Card, Avatar, Text, Divider, useTheme } from 'react-native-paper';
+import moment from 'moment';
 
 const AppointmentCard = memo(
-  ({ doctorData: doctor, status, date, time = null }) => {
+  ({
+    isDoctor = false,
+    doctorData,
+    patientData,
+    status,
+    date,
+    time = null,
+  }) => {
     const theme = useTheme();
+    const [profilePic, name, subtitle] = useMemo(
+      () =>
+        isDoctor
+          ? [
+              patientData.profilePic,
+              patientData.name,
+              `${patientData.gender.toUpperCase()}, ${patientData.age} YEARS`,
+            ]
+          : [
+              doctorData.profilePic,
+              doctorData.name,
+              `${doctorData.hospital}, ${doctorData.department}`,
+            ],
+      [isDoctor, doctorData, patientData],
+    );
+
     return (
       <Card
         style={{
@@ -13,17 +37,21 @@ const AppointmentCard = memo(
         theme={{ roundness: 8 }}>
         <Card.Title
           left={(props) => (
-            <Avatar.Image {...props} source={{ uri: doctor.profilePic }} />
+            <Avatar.Image {...props} source={{ uri: profilePic }} />
           )}
-          title={doctor.name}
-          subtitle={`${doctor.hospital}, ${doctor.department}`}
+          {...{ title: name, subtitle }}
         />
         <Divider />
         <View style={{ padding: 12 }}>
           <Text>
             Date:{' '}
             <Text style={{ ...theme.fonts.medium }}>
-              {`${date}${!time ? '' : `, ${time}`}`}
+              {`${moment(date).calendar(null, {
+                sameDay: '[Today]',
+                nextDay: '[Tomorrow]',
+                nextWeek: 'dddd, Do MMM',
+                sameElse: 'Do MMM YYYY',
+              })}${!time ? '' : `, ${time}`}`}
             </Text>
           </Text>
           <Text>
