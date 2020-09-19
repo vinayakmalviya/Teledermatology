@@ -10,6 +10,7 @@ import RegisterScreen from './Register';
 import LoadingScreen from './Loading';
 
 import PatientHomeScreen from './PatientHome';
+import PatientProfileScreen from './PatientProfile';
 
 import DoctorHomeScreen from './DoctorHome';
 import DoctorProfile from './DoctorProfile';
@@ -36,6 +37,7 @@ const Navigator = ({
     ) : !isDoctor ? (
       <Stack.Navigator headerMode="none">
         <Stack.Screen name="Home" component={PatientHomeScreen} />
+        <Stack.Screen name="Profile" component={PatientProfileScreen} />
       </Stack.Navigator>
     ) : (
       <Stack.Navigator headerMode="none">

@@ -46,6 +46,9 @@ const profileStyles = () => () =>
     icons: {
       alignItems: 'center',
     },
+    cardspace: {
+      paddingVertical: 6,
+    },
   });
 
 export { loadingStyles, loginStyles, registerStyles, profileStyles };

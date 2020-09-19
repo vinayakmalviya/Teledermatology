@@ -3,10 +3,9 @@ import { View } from 'react-native';
 import { Card, Avatar, Text, Divider, IconButton } from 'react-native-paper';
 import { connect } from 'react-redux';
 import moment from 'moment';
-
 import translate from '../../locales/translate';
 
-const ProfileCard = memo(({ userData }) => {
+const ProfileCard = memo(({ userData, isDoctor }) => {
   return (
     <Card
       style={{
@@ -29,14 +28,19 @@ const ProfileCard = memo(({ userData }) => {
       />
       <Divider />
       <View style={{ padding: 12 }}>
+        {isDoctor ? (
+          <Text>
+            {translate('profile.doctorPersonalDetailLabel1')}:{' '}
+            {`${moment(userData.availability.startDate).format('DD MMM')}`} -{' '}
+            {`${moment(userData.availability.endDate).format('DD MMM')}`} |{' '}
+            {userData.availability.startTime} - {userData.availability.endTime}
+          </Text>
+        ) : (
+          <Text>{translate('profile.patientPersonalDetailLabel1')}</Text>
+        )}
         <Text>
-          {translate('doctorProfile.availability')}:{' '}
-          {`${moment(userData.availability.startDate).format('DD MMM')}`} -{' '}
-          {`${moment(userData.availability.endDate).format('DD MMM')}`} |{' '}
-          {userData.availability.startTime} - {userData.availability.endTime}
-        </Text>
-        <Text>
-          {translate('doctorProfile.phoneNumber')}: {userData.phoneNumber}
+          {translate('profile.personalDetailLabel2')}
+          <Text>{userData.phoneNumber}</Text>
         </Text>
       </View>
     </Card>
@@ -45,6 +49,7 @@ const ProfileCard = memo(({ userData }) => {
 
 const mapStateToProps = (state) => ({
   userData: state.authReducer.userData,
+  isDoctor: state.authReducer.isDoctor,
 });
 
 export default connect(mapStateToProps)(ProfileCard);
