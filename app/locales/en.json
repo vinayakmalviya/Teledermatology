@@ -34,7 +34,9 @@
     "optionChangeLanguage": "Change Language",
     "optionContactUs": "Contact Us",
     "optionShare": "Share",
-    "optionLogOut": "Log Out"
+    "optionLogOut": "Log Out",
+    "availability": "Your Availability",
+    "phoneNumber": "Phone Number"
   },
   "error": {
     "INVALID_PHONE": "The phone number is invalid.",

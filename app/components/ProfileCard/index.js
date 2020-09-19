@@ -2,6 +2,9 @@ import React, { memo } from 'react';
 import { View } from 'react-native';
 import { Card, Avatar, Text, Divider, IconButton } from 'react-native-paper';
 import { connect } from 'react-redux';
+import moment from 'moment';
+
+import translate from '../../locales/translate';
 
 const ProfileCard = memo(({ userData }) => {
   return (
@@ -26,8 +29,15 @@ const ProfileCard = memo(({ userData }) => {
       />
       <Divider />
       <View style={{ padding: 12 }}>
-        <Text>Your Availability: </Text>
-        <Text>Phone Number: </Text>
+        <Text>
+          {translate('doctorProfile.availability')}:{' '}
+          {`${moment(userData.availability.startDate).format('DD MMM')}`} -{' '}
+          {`${moment(userData.availability.endDate).format('DD MMM')}`} |{' '}
+          {userData.availability.startTime} - {userData.availability.endTime}
+        </Text>
+        <Text>
+          {translate('doctorProfile.phoneNumber')}: {userData.phoneNumber}
+        </Text>
       </View>
     </Card>
   );
