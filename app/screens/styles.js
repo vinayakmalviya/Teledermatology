@@ -35,4 +35,17 @@ const registerStyles = () => () =>
     },
   });
 
-export { loadingStyles, loginStyles, registerStyles };
+const profileStyles = () => () =>
+  StyleSheet.create({
+    subheading: {
+      marginBottom: 14,
+    },
+    listspace: {
+      marginTop: 16,
+    },
+    icons: {
+      alignItems: 'center',
+    },
+  });
+
+export { loadingStyles, loginStyles, registerStyles, profileStyles };

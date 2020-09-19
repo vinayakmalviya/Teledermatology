@@ -12,6 +12,8 @@ import LoadingScreen from './Loading';
 import PatientHomeScreen from './PatientHome';
 
 import DoctorHomeScreen from './DoctorHome';
+import DoctorProfile from './DoctorProfile';
+import DoctorProfileEdit from './DoctorProfileEdit';
 
 const Stack = createStackNavigator();
 
@@ -38,6 +40,8 @@ const Navigator = ({
     ) : (
       <Stack.Navigator headerMode="none">
         <Stack.Screen name="Home" component={DoctorHomeScreen} />
+        <Stack.Screen name="DoctorProfile" component={DoctorProfile} />
+        <Stack.Screen name="DoctorProfileEdit" component={DoctorProfileEdit} />
       </Stack.Navigator>
     )}
   </NavigationContainer>

@@ -25,6 +25,17 @@
     "diseasesPlaceholder": "Type to add",
     "registerButtonText": "Save"
   },
+  "doctorProfile": {
+    "title": "Your Account",
+    "subtitle1": "Personal Details",
+    "subtitle2": "Options",
+    "text1": "Your Availability",
+    "text2": "Phone Number",
+    "optionChangeLanguage": "Change Language",
+    "optionContactUs": "Contact Us",
+    "optionShare": "Share",
+    "optionLogOut": "Log Out"
+  },
   "error": {
     "INVALID_PHONE": "The phone number is invalid.",
     "MISSING_PHONE": "Please enter the phone number.",
