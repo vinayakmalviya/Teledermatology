@@ -25,14 +25,15 @@
     "diseasesPlaceholder": "Type to add",
     "registerButtonText": "Save"
   },
-  "doctorProfile": {
+  "profile": {
     "title": "Your Account",
     "subtitle1": "Personal Details",
     "subtitle2": "Options",
-    "text1": "Your Availability",
-    "text2": "Phone Number",
-    "optionChangeLanguage": "Change Language",
-    "optionContactUs": "Contact Us",
+    "patientPersonalDetailLabel1": "Address: ",
+    "doctorPersonalDetailLabel1": "Your Availability: ",
+    "personalDetailLabel2": "Phone Number: ",
+    "optionChangeLanguage": "Change language",
+    "optionContactUs": "Contact us",
     "optionShare": "Share",
     "optionLogOut": "Log Out",
     "availability": "Your Availability",
