@@ -1,12 +1,14 @@
-import React, { useMemo } from 'react';
-import { View } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { View, Image } from 'react-native';
 import { Divider, List } from 'react-native-paper';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 
 import { profileStyles } from './styles';
 
-import { ScreenWrapper, Subheading, ProfileCard } from '../components';
+import { ScreenWrapper, Subheading, ProfileCard, Caption } from '../components';
 import translate from '../locales/translate';
+import BottomModal from '../components/BottomModal';
+import Button from '../components/Button';
 
 const DoctorProfile = ({ navigation }) => {
   const header = useMemo(
@@ -18,6 +20,7 @@ const DoctorProfile = ({ navigation }) => {
   );
 
   const styles = useMemo(profileStyles(), []);
+  const [contactUs, setContactUs] = useState(false);
 
   return (
     <ScreenWrapper
@@ -42,6 +45,7 @@ const DoctorProfile = ({ navigation }) => {
         style={styles.listspace}
         title={translate('doctorProfile.optionContactUs')}
         right={() => <MaterialIcons name="call" size={24} color="#696969" />}
+        onPress={() => setContactUs(true)}
       />
       <Divider />
       <List.Item
@@ -58,6 +62,40 @@ const DoctorProfile = ({ navigation }) => {
         )}
       />
       <Divider />
+      {contactUs ? (
+        <>
+          <BottomModal
+            visible={contactUs}
+            onDismiss={() => {
+              setContactUs(false);
+            }}>
+            <View style={styles.modalContainer}>
+              <View style={styles.image}>
+                <Image
+                  source={require('../../assets/images/trust_logo.png')}
+                  style={styles.trustSize}
+                />
+                <Image
+                  source={require('../../assets/images/hospital_logo.jpeg')}
+                  style={styles.hospitalSize}
+                />
+              </View>
+              <Subheading style={styles.hospitalNameSize}>
+                {translate('doctorProfile.hospital')}
+              </Subheading>
+              <Caption style={styles.addressColor}>
+                {translate('doctorProfile.address')}
+              </Caption>
+              <Caption style={styles.addressColor}>
+                +91 6969420420, +91 4204206969
+              </Caption>
+              <Button> {translate('doctorProfile.call')}</Button>
+            </View>
+          </BottomModal>
+        </>
+      ) : (
+        <></>
+      )}
     </ScreenWrapper>
   );
 };

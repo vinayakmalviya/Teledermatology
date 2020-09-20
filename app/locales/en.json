@@ -36,7 +36,10 @@
     "optionShare": "Share",
     "optionLogOut": "Log Out",
     "availability": "Your Availability",
-    "phoneNumber": "Phone Number"
+    "phoneNumber": "Phone Number",
+    "hospital": "K.J. Somaiya Hospital",
+    "address": "Sion East, Mumbai 400022",
+    "call": "Call Now"
   },
   "error": {
     "INVALID_PHONE": "The phone number is invalid.",
