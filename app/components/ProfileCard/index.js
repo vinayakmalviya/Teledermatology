@@ -1,11 +1,11 @@
-import React, { memo } from 'react';
+import React from 'react';
 import { View } from 'react-native';
 import { Card, Avatar, Text, Divider, IconButton } from 'react-native-paper';
 import { connect } from 'react-redux';
 import moment from 'moment';
 import translate from '../../locales/translate';
 
-const ProfileCard = memo(({ userData, isDoctor }) => {
+const ProfileCard = ({ userData, isDoctor, onPress }) => {
   return (
     <Card
       style={{
@@ -21,7 +21,7 @@ const ProfileCard = memo(({ userData, isDoctor }) => {
             icon="pencil"
             color="#696969"
             size={24}
-            onPress={() => alert('Edit')}
+            onPress={onPress}
           />
         )}
         {...{ title: userData.name, subtitle: userData.email }}
@@ -45,7 +45,7 @@ const ProfileCard = memo(({ userData, isDoctor }) => {
       </View>
     </Card>
   );
-});
+};
 
 const mapStateToProps = (state) => ({
   userData: state.authReducer.userData,
