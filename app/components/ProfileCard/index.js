@@ -1,11 +1,19 @@
-import React, { memo } from 'react';
+import React from 'react';
 import { View } from 'react-native';
-import { Card, Avatar, Text, Divider, IconButton } from 'react-native-paper';
+import {
+  Card,
+  Avatar,
+  Text,
+  Divider,
+  IconButton,
+  useTheme,
+} from 'react-native-paper';
 import { connect } from 'react-redux';
 import moment from 'moment';
 import translate from '../../locales/translate';
 
-const ProfileCard = memo(({ userData, isDoctor, onPress }) => {
+const ProfileCard = ({ userData, isDoctor, onPress }) => {
+  const theme = useTheme();
   return (
     <Card
       style={{
@@ -19,7 +27,7 @@ const ProfileCard = memo(({ userData, isDoctor, onPress }) => {
         right={() => (
           <IconButton
             icon="pencil"
-            color="#696969"
+            color={theme.colors.greyDark}
             size={24}
             onPress={onPress}
           />
@@ -45,7 +53,7 @@ const ProfileCard = memo(({ userData, isDoctor, onPress }) => {
       </View>
     </Card>
   );
-});
+};
 
 const mapStateToProps = (state) => ({
   userData: state.authReducer.userData,
