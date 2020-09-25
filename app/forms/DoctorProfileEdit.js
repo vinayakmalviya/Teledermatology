@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { View, ViewPropTypes } from 'react-native';
 import { Avatar, FAB } from 'react-native-paper';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { connect } from 'react-redux';
 
 import { withFormik } from 'formik';
@@ -54,20 +55,41 @@ const DoctorProfileEditForm = ({
             autoCapitalize="words"
             returnKeyType="next"
           />
-          <Subheading>{translate('profileEdit.formTitle2')}</Subheading>
+          <Subheading style={{ marginVertical: 10 }}>
+            {translate('profileEdit.formTitle2')}
+          </Subheading>
           <View style={styles.inputRow}>
-            <Avatar.Image size={96} source={{ uri: userData.profilePic }} />
-            <FAB
-              style={styles.fab}
-              small
-              icon="pencil"
-              color="#FFFFFF"
-              onPress={() => alert('Edit')}
-            />
+            <View>
+              <Avatar.Image
+                size={96}
+                style={{ marginRight: 10 }}
+                source={{ uri: userData.profilePic }}
+              />
+              <FAB
+                style={{
+                  position: 'absolute',
+                  marginRight: 10,
+                  right: 0,
+                  bottom: 0,
+                  height: 30,
+                  width: 30,
+                }}
+                small
+                icon={({ size, color }) => (
+                  <MaterialIcons
+                    size={16}
+                    style={{ marginTop: -1 }}
+                    color={color}
+                    name="edit"
+                  />
+                )}
+                theme={{ colors: { accent: '#6C63FF' } }}
+                onPress={() => alert(isSubmitting)}
+              />
+            </View>
             <TextInput
               name="name"
               label={translate('profileEdit.nameLabel')}
-              placeholder={userData.name}
               disabled={isSubmitting}
               maxLength={100}
               textContentType="name"
@@ -80,7 +102,6 @@ const DoctorProfileEditForm = ({
           <TextInput
             name="hospital"
             label={translate('profileEdit.hospitalLabel')}
-            placeholder={userData.hospital}
             disabled={isSubmitting}
             maxLength={100}
             textContentType="name"
@@ -91,7 +112,6 @@ const DoctorProfileEditForm = ({
           <TextInput
             name="type"
             label={translate('profileEdit.typeLabel')}
-            placeholder={userData.department}
             disabled={isSubmitting}
             maxLength={100}
             textContentType="name"
@@ -102,7 +122,6 @@ const DoctorProfileEditForm = ({
           <TextInput
             name="email"
             label={translate('profileEdit.emailLabel')}
-            placeholder={userData.email}
             disabled={isSubmitting}
             textContentType="emailAddress"
             keyboardType="email-address"
@@ -111,14 +130,12 @@ const DoctorProfileEditForm = ({
           />
         </View>
       </View>
-      <View style={{ margin: 16 }}>
-        <FAB
-          style={styles.submit}
-          icon="check"
-          onPress={handleSubmit}
-          loading={isSubmitting}
-        />
-      </View>
+      <FAB
+        style={styles.submit}
+        icon="check"
+        onPress={handleSubmit}
+        loading={isSubmitting}
+      />
     </>
   );
 };
@@ -140,36 +157,28 @@ const validation = yup.object().shape({
     .string()
     .required()
     .matches(/^([a-zA-Z]{3,30}\s*)+$/g),
-  hospital: yup
-    .string()
-    .required()
-    .matches(/^([a-zA-Z]{3,30}\s*)+$/g),
-  type: yup
-    .string()
-    .required()
-    .matches(/^([a-zA-Z]{3,30}\s*)+$/g),
+  hospital: yup.string().required(),
+  type: yup.string().required(),
   selectDate: yup.date().min(initialDate).max(today).required(),
   email: yup.string().email(),
 });
 
-const initialValues = () => ({
-  name: '',
+const initialValues = ({ userData }) => ({
+  name: userData.name,
   selectDate: new Date(),
-  hospital: '',
-  type: '',
-  email: '',
+  hospital: userData.hospital,
+  type: userData.department,
+  email: userData.email,
 });
 
 const mapStateToProps = (state) => ({
   userData: state.authReducer.userData,
 });
 
-const DoctorEditForm = withFormik({
-  displayName: 'DoctorProfileEditForm',
-  validationSchema: validation,
-  mapPropsToValues: initialValues,
-})(DoctorProfileEditForm);
-
-const FinalForm = connect(mapStateToProps)(DoctorEditForm);
-
-export default FinalForm;
+export default connect(mapStateToProps)(
+  withFormik({
+    displayName: 'DoctorProfileEditForm',
+    validationSchema: validation,
+    mapPropsToValues: initialValues,
+  })(DoctorProfileEditForm),
+);

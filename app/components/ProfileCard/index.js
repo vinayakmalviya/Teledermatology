@@ -39,16 +39,19 @@ const ProfileCard = ({ userData, isDoctor, onPress }) => {
         {isDoctor ? (
           <Text>
             {translate('profile.doctorPersonalDetailLabel1')}:{' '}
-            {`${moment(userData.availability.startDate).format('DD MMM')}`} -{' '}
-            {`${moment(userData.availability.endDate).format('DD MMM')}`} |{' '}
-            {userData.availability.startTime} - {userData.availability.endTime}
+            <Text style={{ ...theme.fonts.medium }}>
+              {`${moment(userData.availability.startDate).format('DD MMM')}`} -{' '}
+              {`${moment(userData.availability.endDate).format('DD MMM')}`} |{' '}
+              {userData.availability.startTime} -{' '}
+              {userData.availability.endTime}
+            </Text>
           </Text>
         ) : (
-          <Text>{translate('profile.patientPersonalDetailLabel1')}</Text>
+          <Text>{translate('profile.patientPersonalDetailLabel1')}:</Text>
         )}
         <Text>
-          {translate('profile.personalDetailLabel2')}
-          <Text>{userData.phoneNumber}</Text>
+          {translate('profile.personalDetailLabel2')}:{' '}
+          <Text style={{ ...theme.fonts.medium }}>{userData.phoneNumber}</Text>
         </Text>
       </View>
     </Card>

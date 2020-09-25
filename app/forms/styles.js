@@ -21,12 +21,12 @@ export default StyleSheet.create({
     margin: 60,
     left: 0,
     bottom: -70,
-    backgroundColor: '#4B45B2',
+    backgroundColor: '#6C63FF',
   },
   submit: {
     position: 'absolute',
-    right: 0,
-    bottom: 0,
-    backgroundColor: '#4B45B2',
+    right: 16,
+    bottom: 16,
+    backgroundColor: '#6C63FF',
   },
 });

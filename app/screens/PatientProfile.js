@@ -74,40 +74,34 @@ const PatientProfile = ({ navigation, logOut }) => {
         onPress={logOut}
       />
       <Divider />
-      {contactUs ? (
-        <>
-          <BottomModal
-            visible={contactUs}
-            onDismiss={() => {
-              setContactUs(false);
-            }}>
-            <View style={styles.modalContainer}>
-              <View style={styles.image}>
-                <Image
-                  source={require('../../assets/images/trust_logo.png')}
-                  style={styles.trustSize}
-                />
-                <Image
-                  source={require('../../assets/images/hospital_logo.jpeg')}
-                  style={styles.hospitalSize}
-                />
-              </View>
-              <Subheading style={styles.hospitalNameSize}>
-                {translate('profile.hospital')}
-              </Subheading>
-              <Caption style={styles.addressColor}>
-                {translate('profile.address')}
-              </Caption>
-              <Caption style={styles.addressColor}>
-                +91 6969420420, +91 4204206969
-              </Caption>
-              <Button> {translate('profile.call')}</Button>
-            </View>
-          </BottomModal>
-        </>
-      ) : (
-        <></>
-      )}
+      <BottomModal
+        visible={contactUs}
+        onDismiss={() => {
+          setContactUs(false);
+        }}>
+        <View style={styles.modalContainer}>
+          <View style={styles.image}>
+            <Image
+              source={require('../../assets/images/trust_logo.png')}
+              style={styles.trustSize}
+            />
+            <Image
+              source={require('../../assets/images/hospital_logo.jpeg')}
+              style={styles.hospitalSize}
+            />
+          </View>
+          <Subheading style={styles.hospitalNameSize}>
+            {translate('profile.hospital')}
+          </Subheading>
+          <Caption style={styles.addressColor}>
+            {translate('profile.address')}
+          </Caption>
+          <Caption style={styles.addressColor}>
+            +91 6969420420, +91 4204206969
+          </Caption>
+          <Button>{translate('profile.call')}</Button>
+        </View>
+      </BottomModal>
     </ScreenWrapper>
   );
 };

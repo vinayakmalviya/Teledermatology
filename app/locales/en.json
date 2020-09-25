@@ -29,9 +29,9 @@
     "title": "Your Account",
     "subtitle1": "Personal Details",
     "subtitle2": "Options",
-    "patientPersonalDetailLabel1": "Address: ",
-    "doctorPersonalDetailLabel1": "Your Availability: ",
-    "personalDetailLabel2": "Phone Number: ",
+    "patientPersonalDetailLabel1": "Address",
+    "doctorPersonalDetailLabel1": "Your Availability",
+    "personalDetailLabel2": "Phone Number",
     "optionChangeLanguage": "Change language",
     "optionContactUs": "Contact us",
     "optionShare": "Share",
@@ -50,7 +50,9 @@
     "nameLabel": "Name",
     "hospitalLabel": "Hospital",
     "typeLabel": "Type",
-    "emailLabel": "Email (optional)"
+    "emailLabel": "Email (optional)",
+    "patientFormTitle": "Edit Details",
+    "patientFormEmailLabel": "Email"
   },
   "error": {
     "INVALID_PHONE": "The phone number is invalid.",
