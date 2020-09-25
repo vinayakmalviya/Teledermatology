@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useCallback } from 'react';
 import { View, Image } from 'react-native';
 import { Divider, List } from 'react-native-paper';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
@@ -11,6 +11,11 @@ import BottomModal from '../components/BottomModal';
 import Button from '../components/Button';
 
 const DoctorProfile = ({ navigation }) => {
+  const handlePress = useCallback(
+    () => navigation.navigate('DoctorProfileEdit'),
+    [navigation],
+  );
+
   const header = useMemo(
     () => ({
       title: translate('profile.title'),
@@ -31,7 +36,7 @@ const DoctorProfile = ({ navigation }) => {
       }}>
       <Subheading>{translate('profile.subtitle1')}</Subheading>
       <View style={{ paddingVertical: 6 }}>
-        <ProfileCard />
+        <ProfileCard onPress={handlePress} />
       </View>
       <Subheading style={styles.subheading}>Options</Subheading>
       <List.Item

@@ -5,7 +5,7 @@ import { connect } from 'react-redux';
 import moment from 'moment';
 import translate from '../../locales/translate';
 
-const ProfileCard = memo(({ userData, isDoctor }) => {
+const ProfileCard = memo(({ userData, isDoctor, onPress }) => {
   return (
     <Card
       style={{
@@ -21,7 +21,7 @@ const ProfileCard = memo(({ userData, isDoctor }) => {
             icon="pencil"
             color="#696969"
             size={24}
-            onPress={() => alert('Edit')}
+            onPress={onPress}
           />
         )}
         {...{ title: userData.name, subtitle: userData.email }}

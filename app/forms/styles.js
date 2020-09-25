@@ -16,4 +16,19 @@ export default StyleSheet.create({
   inputGroup: {
     marginBottom: 16,
   },
+  fab: {
+    position: 'absolute',
+    margin: 60,
+    left: 0,
+    bottom: -70,
+    backgroundColor: '#4B45B2',
+  },
+  submit: {
+    position: 'absolute',
+    // margin: 16,
+    right: 0,
+    // bottom: -70,
+    bottom: 0,
+    backgroundColor: '#4B45B2',
+  },
 });

@@ -42,6 +42,16 @@
     "address": "Sion East, Mumbai 400022",
     "call": "Call Now"
   },
+  "profileEdit": {
+    "formTitle1": "Schedule Availability",
+    "dateLabel": "Select Dates",
+    "timeLabel": "Timings",
+    "formTitle2": "Edit Details",
+    "nameLabel": "Name",
+    "hospitalLabel": "Hospital",
+    "typeLabel": "Type",
+    "emailLabel": "Email (optional)"
+  },
   "error": {
     "INVALID_PHONE": "The phone number is invalid.",
     "MISSING_PHONE": "Please enter the phone number.",
