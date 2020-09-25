@@ -7,9 +7,7 @@ import { connect } from 'react-redux';
 import { withFormik } from 'formik';
 import * as yup from 'yup';
 
-import { TextInput, Button, DateTimePicker, Subheading } from '../components';
-
-import DateRangePicker from '../components/DateRangePicker';
+import { TextInput, Subheading } from '../components';
 
 import styles from './styles';
 import translate from '../locales/translate';
@@ -56,9 +54,6 @@ const DoctorProfileEditForm = ({
             autoCapitalize="words"
             returnKeyType="next"
           />
-          {/* <View style={styles.inputRow}>
-          <DateRangePicker />
-        </View> */}
           <Subheading>{translate('profileEdit.formTitle2')}</Subheading>
           <View style={styles.inputRow}>
             <Avatar.Image size={96} source={{ uri: userData.profilePic }} />
@@ -175,6 +170,6 @@ const DoctorEditForm = withFormik({
   mapPropsToValues: initialValues,
 })(DoctorProfileEditForm);
 
-const Final = connect(mapStateToProps)(DoctorEditForm);
+const FinalForm = connect(mapStateToProps)(DoctorEditForm);
 
-export default Final;
+export default FinalForm;

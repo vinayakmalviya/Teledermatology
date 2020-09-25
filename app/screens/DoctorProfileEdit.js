@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { connect } from 'react-redux';
 
-import { ScreenWrapper, Title, Tagline } from '../components';
+import { ScreenWrapper } from '../components';
 import DoctorProfileEditForm from '../forms/DoctorProfileEdit';
 
 import { registerStyles } from './styles';

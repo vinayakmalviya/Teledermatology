@@ -25,9 +25,7 @@ export default StyleSheet.create({
   },
   submit: {
     position: 'absolute',
-    // margin: 16,
     right: 0,
-    // bottom: -70,
     bottom: 0,
     backgroundColor: '#4B45B2',
   },
