@@ -5,6 +5,7 @@ import {
   AUTH_COMPLETE,
   LOAD_COMPLETE,
   SET_LOADED,
+  SIGN_OUT,
 } from '../actions/authActions';
 
 const initialState = {
@@ -78,6 +79,16 @@ const reducer = (state = initialState, action) => {
           ...state.userData,
           ...action.payload.user,
         },
+      };
+    case SIGN_OUT:
+      return {
+        ...state,
+        userLoggedIn: false,
+        userRegistered: false,
+        userDataLoaded: false,
+        isDoctor: false,
+        authState: {},
+        userData: {},
       };
     default:
       return state;

@@ -2,15 +2,18 @@ import React, { useMemo, useState, useCallback } from 'react';
 import { View, Image } from 'react-native';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { Divider, List } from 'react-native-paper';
+import { connect } from 'react-redux';
 
 import { profileStyles } from './styles';
 
 import { ScreenWrapper, Subheading, ProfileCard, Caption } from '../components';
-import translate from '../locales/translate';
 import Button from '../components/Button';
 import BottomModal from '../components/BottomModal';
 
-const PatientProfile = ({ navigation }) => {
+import translate from '../locales/translate';
+import { signOutAction } from '../actions/authActions';
+
+const PatientProfile = ({ navigation, logOut }) => {
   const handlePress = useCallback(
     () => navigation.navigate('PatientProfileEdit'),
     [navigation],
@@ -68,6 +71,7 @@ const PatientProfile = ({ navigation }) => {
         right={() => (
           <MaterialIcons name="exit-to-app" size={24} color="#FF7364" />
         )}
+        onPress={logOut}
       />
       <Divider />
       {contactUs ? (
@@ -108,4 +112,8 @@ const PatientProfile = ({ navigation }) => {
   );
 };
 
-export default PatientProfile;
+const mapDispatchToProps = (dispatch) => ({
+  logOut: () => dispatch(signOutAction()),
+});
+
+export default connect(null, mapDispatchToProps)(PatientProfile);
