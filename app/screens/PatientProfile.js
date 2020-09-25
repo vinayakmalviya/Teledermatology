@@ -11,9 +11,10 @@ import Button from '../components/Button';
 import BottomModal from '../components/BottomModal';
 
 const PatientProfile = ({ navigation }) => {
-  const handlePress = useCallback(() => navigation.navigate('Home'), [
-    navigation,
-  ]);
+  const handlePress = useCallback(
+    () => navigation.navigate('PatientProfileEdit'),
+    [navigation],
+  );
 
   const header = useMemo(
     () => ({
@@ -52,6 +53,7 @@ const PatientProfile = ({ navigation }) => {
         style={styles.listspace}
         title={translate('profile.optionContactUs')}
         right={() => <MaterialIcons name="call" size={24} color="#696969" />}
+        onPress={() => setContactUs(true)}
       />
       <Divider />
       <List.Item
