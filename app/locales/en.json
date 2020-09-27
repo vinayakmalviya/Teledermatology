@@ -46,6 +46,7 @@
     "formTitle1": "Schedule Availability",
     "dateLabel": "Select Dates",
     "timeLabel": "Timings",
+    "to": "to",
     "formTitle2": "Edit Details",
     "nameLabel": "Name",
     "hospitalLabel": "Hospital",

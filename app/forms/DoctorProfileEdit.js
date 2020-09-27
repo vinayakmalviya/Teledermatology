@@ -4,11 +4,18 @@ import { View, ViewPropTypes } from 'react-native';
 import { Avatar, FAB } from 'react-native-paper';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { connect } from 'react-redux';
+import moment from 'moment';
 
 import { withFormik } from 'formik';
 import * as yup from 'yup';
 
-import { TextInput, Subheading } from '../components';
+import {
+  TextInput,
+  Subheading,
+  DateTimePicker,
+  DateRangePickerDisplay,
+  Label,
+} from '../components';
 
 import styles from './styles';
 import translate from '../locales/translate';
@@ -44,17 +51,26 @@ const DoctorProfileEditForm = ({
       <View style={style}>
         <View style={styles.inputGroup}>
           <Subheading>{translate('profileEdit.formTitle1')}</Subheading>
-          <TextInput
-            name="name"
-            label={translate('register.fullNameLabel')}
-            placeholder={translate('register.fullNamePlaceholder')}
-            disabled={isSubmitting}
-            maxLength={100}
-            textContentType="name"
-            autoCompleteType="name"
-            autoCapitalize="words"
-            returnKeyType="next"
-          />
+          <Label>{translate('profileEdit.dateLabel')}</Label>
+          <DateRangePickerDisplay name="availability" />
+          <Label>{translate('profileEdit.timeLabel')}</Label>
+          <View style={styles.inputRow}>
+            <DateTimePicker
+              mode="time"
+              style={{ width: '46%' }}
+              name="from"
+              minuteInterval={15}
+              disabled={isSubmitting}
+            />
+            <Label>{translate('profileEdit.to')}</Label>
+            <DateTimePicker
+              mode="time"
+              style={{ width: '46%' }}
+              name="to"
+              minuteInterval={15}
+              disabled={isSubmitting}
+            />
+          </View>
           <Subheading style={{ marginVertical: 10 }}>
             {translate('profileEdit.formTitle2')}
           </Subheading>
@@ -157,18 +173,21 @@ const validation = yup.object().shape({
     .string()
     .required()
     .matches(/^([a-zA-Z]{3,30}\s*)+$/g),
+  time: yup.date().required(),
   hospital: yup.string().required(),
   type: yup.string().required(),
   selectDate: yup.date().min(initialDate).max(today).required(),
   email: yup.string().email(),
+  availability: yup.string(),
 });
 
 const initialValues = ({ userData }) => ({
   name: userData.name,
-  selectDate: new Date(),
+  time: moment('10:00AM', 'hh:mmA').toDate(),
   hospital: userData.hospital,
   type: userData.department,
   email: userData.email,
+  availability: `${userData.availability.startDate} | ${userData.availability.endDate}`,
 });
 
 const mapStateToProps = (state) => ({

@@ -15,6 +15,9 @@ import Appbar from './Appbar';
 import Loader from './Loader';
 import AppointmentCard from './AppointmentCard';
 import ProfileCard from './ProfileCard';
+import DateRangePicker from './DateRangePicker';
+import DateRangePickerDisplay from './DateRangePickerDisplay';
+import Modal from './Modal';
 
 export {
   ScreenWrapper,
@@ -34,4 +37,7 @@ export {
   Loader,
   AppointmentCard,
   ProfileCard,
+  DateRangePicker,
+  DateRangePickerDisplay,
+  Modal,
 };
