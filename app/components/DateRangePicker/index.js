@@ -1,128 +1,119 @@
-/* eslint-disable no-param-reassign */
-/* eslint-disable react/destructuring-assignment */
-import React, { Component } from 'react';
-import { Calendar } from 'react-native-calendars';
+import React, { useState, useCallback } from 'react';
+import { View } from 'react-native';
+import { useField } from 'formik';
+import {
+  Portal,
+  Text,
+  TextInput,
+  TouchableRipple,
+  useTheme,
+} from 'react-native-paper';
+import Modal from 'react-native-modal';
+import moment from 'moment';
 
-const XDate = require('xdate');
+import DateRangePicker from './Source';
+import Label from '../Typography/Label';
 
-export default class DateRangePicker extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      isFromDatePicked: false,
-      isToDatePicked: false,
-      markedDates: {},
-    };
-  }
+export default function ({
+  children,
+  name,
+  label = '',
+  disabled = false,
+  style = {},
+  ...props
+}) {
+  const [{ value }, { touched, error }, { setValue, setTouched }] = useField(
+    name,
+  );
+  const [showPicker, setShowPicker] = useState(false);
+  const theme = useTheme();
 
-  componentDidMount() {
-    this.setupInitialRange();
-  }
+  const handleOpen = useCallback(() => setShowPicker(true), []);
 
-  onDayPress = (day) => {
-    if (
-      !this.state.isFromDatePicked ||
-      (this.state.isFromDatePicked && this.state.isToDatePicked)
-    ) {
-      this.setupStartMarker(day);
-    } else if (!this.state.isToDatePicked) {
-      const markedDates = { ...this.state.markedDates };
-      const [mMarkedDates, range] = this.setupMarkedDates(
-        this.state.fromDate,
-        day.dateString,
-        markedDates,
-      );
-      if (range >= 0) {
-        this.setState({
-          isFromDatePicked: true,
-          isToDatePicked: true,
-          markedDates: mMarkedDates,
-        });
-        this.props.onSuccess(this.state.fromDate, day.dateString);
-      } else {
-        this.setupStartMarker(day);
-      }
-    }
-  };
+  const handleCancel = useCallback(() => setShowPicker(false), []);
 
-  setupStartMarker = (day) => {
-    const markedDates = {
-      [day.dateString]: {
-        startingDay: true,
-        color: this.props.theme.markColor,
-        textColor: this.props.theme.markTextColor,
-      },
-    };
-    this.setState({
-      isFromDatePicked: true,
-      isToDatePicked: false,
-      fromDate: day.dateString,
-      markedDates,
-    });
-  };
+  const handleConfirm = useCallback(
+    (a, b) => {
+      setTouched(true);
+      setValue(`${a} | ${b}`);
+      handleCancel();
+    },
+    [handleCancel, setTouched, setValue],
+  );
 
-  setupMarkedDates = (fromDate, toDate, markedDates) => {
-    const mFromDate = new XDate(fromDate);
-    const mToDate = new XDate(toDate);
-    const range = mFromDate.diffDays(mToDate);
-    if (range >= 0) {
-      if (range === 0) {
-        markedDates = {
-          [toDate]: {
-            color: this.props.theme.markColor,
-            textColor: this.props.theme.markTextColor,
-          },
-        };
-      } else {
-        for (let i = 1; i <= range; i++) {
-          const tempDate = mFromDate.addDays(1).toString('yyyy-MM-dd');
-          if (i < range) {
-            markedDates[tempDate] = {
-              color: this.props.theme.markColor,
-              textColor: this.props.theme.markTextColor,
-            };
-          } else {
-            markedDates[tempDate] = {
-              endingDay: true,
-              color: this.props.theme.markColor,
-              textColor: this.props.theme.markTextColor,
-            };
-          }
-        }
-      }
-    }
-    return [markedDates, range];
-  };
-
-  setupInitialRange = () => {
-    if (!this.props.initialRange) return;
-    const [fromDate, toDate] = this.props.initialRange;
-    const markedDates = {
-      [fromDate]: {
-        startingDay: true,
-        color: this.props.theme.markColor,
-        textColor: this.props.theme.markTextColor,
-      },
-    };
-    const [mMarkedDates] = this.setupMarkedDates(fromDate, toDate, markedDates);
-    this.setState({ markedDates: mMarkedDates, fromDate });
-  };
-
-  render() {
-    return (
-      <Calendar
-        {...this.props}
-        markingType="period"
-        current={this.state.fromDate}
-        markedDates={this.state.markedDates}
-        onDayPress={(day) => {
-          this.onDayPress(day);
+  const renderInputText = useCallback(
+    () => (
+      <TouchableRipple
+        disabled={disabled}
+        style={{
+          flexGrow: 1,
+          justifyContent: 'center',
+          paddingHorizontal: 12,
         }}
-      />
-    );
-  }
-}
+        onPress={handleOpen}>
+        <Text style={{ fontSize: 16 }}>
+          {`${moment(value.split('|')[0].trim()).format(
+            'DD/MM/YYYY',
+          )} | ${moment(value.split('|')[1].trim()).format('DD/MM/YYYY')}`}
+        </Text>
+      </TouchableRipple>
+    ),
+    [value, handleOpen, disabled],
+  );
 
-DateRangePicker.defaultProps = {
-  theme: { markColor: '#00adf5', markTextColor: '#ffffff' },
-};
+  return (
+    <>
+      <View style={style}>
+        {!!label && <Label>{label}</Label>}
+        <TextInput
+          mode="flat"
+          dense={true}
+          style={{
+            height: 48,
+          }}
+          error={touched && error}
+          render={renderInputText}
+        />
+      </View>
+      <Portal>
+        <Modal
+          useNativeDriver
+          hideModalContentWhileAnimating
+          backdropOpacity={0.25}
+          style={{
+            justifyContent: 'center',
+            padding: 0,
+            margin: 0,
+          }}
+          animationIn="fadeIn"
+          animationOut="fadeOut"
+          isVisible={showPicker}
+          onBackdropPress={handleCancel}
+          onBackButtonPress={handleCancel}
+          onModalHide={handleCancel}>
+          <View
+            style={{
+              margin: 8,
+              padding: 12,
+              backgroundColor: 'white',
+              zIndex: 100,
+              borderRadius: theme.roundness * 2,
+            }}>
+            <DateRangePicker
+              initialRange={[
+                moment(value.split('|')[0].trim()).format('YYYY-MM-DD'),
+                moment(value.split('|')[1].trim()).format('YYYY-MM-DD'),
+              ]}
+              onSuccess={handleConfirm}
+              theme={{
+                markColor: theme.colors.primary,
+                markTextColor: 'white',
+              }}
+              {...props}
+            />
+          </View>
+        </Modal>
+      </Portal>
+    </>
+  );
+}

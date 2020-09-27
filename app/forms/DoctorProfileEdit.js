@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import PropTypes from 'prop-types';
 import { View, ViewPropTypes } from 'react-native';
 import { Avatar, FAB } from 'react-native-paper';
@@ -13,13 +13,13 @@ import {
   TextInput,
   Subheading,
   DateTimePicker,
-  DateRangePickerDisplay,
+  DateRangePicker,
   Label,
 } from '../components';
 
 import styles from './styles';
 import translate from '../locales/translate';
-import useFormSubmit from '../hooks/useFormSubmit';
+// import useFormSubmit from '../hooks/useFormSubmit';
 
 const today = new Date();
 const initialDate = new Date(1900, 0, 2);
@@ -38,13 +38,17 @@ const DoctorProfileEditForm = ({
   onSubmitFail,
   userData,
 }) => {
-  const handleSubmit = useFormSubmit({
+  /* const handleSubmit = useFormSubmit({
     values,
     setSubmitting,
     onSubmit,
     onSubmitSuccess,
     onSubmitFail,
-  });
+  }); */
+
+  const handleSubmit = useCallback(() => {
+    alert(JSON.stringify(values));
+  }, [values]);
 
   return (
     <>
@@ -52,21 +56,23 @@ const DoctorProfileEditForm = ({
         <View style={styles.inputGroup}>
           <Subheading>{translate('profileEdit.formTitle1')}</Subheading>
           <Label>{translate('profileEdit.dateLabel')}</Label>
-          <DateRangePickerDisplay name="availability" />
+          <DateRangePicker name="availability" minDate={today} />
           <Label>{translate('profileEdit.timeLabel')}</Label>
           <View style={styles.inputRow}>
             <DateTimePicker
               mode="time"
-              style={{ width: '46%' }}
-              name="from"
+              style={styles.inputRowLeft}
+              name="startTime"
               minuteInterval={15}
               disabled={isSubmitting}
             />
-            <Label>{translate('profileEdit.to')}</Label>
+            <Label style={{ fontSize: 14 }}>
+              {translate('profileEdit.to')}
+            </Label>
             <DateTimePicker
               mode="time"
-              style={{ width: '46%' }}
-              name="to"
+              style={styles.inputRowRight}
+              name="endTime"
               minuteInterval={15}
               disabled={isSubmitting}
             />
@@ -173,7 +179,8 @@ const validation = yup.object().shape({
     .string()
     .required()
     .matches(/^([a-zA-Z]{3,30}\s*)+$/g),
-  time: yup.date().required(),
+  startTime: yup.date().required(),
+  endTime: yup.date().required(),
   hospital: yup.string().required(),
   type: yup.string().required(),
   selectDate: yup.date().min(initialDate).max(today).required(),
@@ -183,7 +190,8 @@ const validation = yup.object().shape({
 
 const initialValues = ({ userData }) => ({
   name: userData.name,
-  time: moment('10:00AM', 'hh:mmA').toDate(),
+  startTime: moment(userData.availability.startTime, 'HH:mm').toDate(),
+  endTime: moment(userData.availability.endTime, 'HH:mm').toDate(),
   hospital: userData.hospital,
   type: userData.department,
   email: userData.email,

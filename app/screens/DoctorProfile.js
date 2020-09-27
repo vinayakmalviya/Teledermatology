@@ -6,9 +6,14 @@ import { connect } from 'react-redux';
 
 import { profileStyles } from './styles';
 
-import { ScreenWrapper, Subheading, ProfileCard, Caption } from '../components';
-import BottomModal from '../components/BottomModal';
-import Button from '../components/Button';
+import {
+  ScreenWrapper,
+  Subheading,
+  ProfileCard,
+  Caption,
+  Button,
+  BottomModal,
+} from '../components';
 
 import translate from '../locales/translate';
 import { signOutAction } from '../actions/authActions';

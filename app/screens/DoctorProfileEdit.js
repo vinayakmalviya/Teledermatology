@@ -29,7 +29,7 @@ const DoctorProfileEdit = ({ registerUser, navigation }) => {
     <ScreenWrapper {...{ header }}>
       <View style={styles.container}>
         <DoctorProfileEditForm
-          onSubmit={registerUser}
+          onSubmit={() => {}}
           onSubmitFail={showSnackbar}
         />
       </View>
