@@ -45,7 +45,7 @@ const PatientProfile = ({ navigation, logOut }) => {
         {translate('profile.subtitle2')}
       </Subheading>
       <List.Item
-        style={styles.listspace}
+        style={[styles.listspace, { marginTop: 4 }]}
         title={translate('profile.optionChangeLanguage')}
         right={() => (
           <MaterialIcons name="language" size={24} color="#696969" />

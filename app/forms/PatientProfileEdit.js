@@ -65,7 +65,6 @@ const PatientProfileEditForm = ({
 
   const captureImage = useCallback(() => {
     ImagePicker.openCamera({
-      // multiple: true,
       compressImageQuality: 0.75,
       mediaType: 'photo',
       cropping: true,
@@ -78,9 +77,9 @@ const PatientProfileEditForm = ({
 
   const selectFromGallery = useCallback(() => {
     ImagePicker.openPicker({
-      // multiple: true,
       compressImageQuality: 0.75,
       mediaType: 'photo',
+      cropping: true,
     })
       .then((image) => {
         handlePicked(image);
@@ -136,16 +135,6 @@ const PatientProfileEditForm = ({
                   <MaterialIcons size={16} color="white" name="edit" />
                 )}
                 theme={{ colors: { accent: theme.colors.primary } }}
-                // onPress={() =>
-                //   ImagePicker.openCamera({
-                //     width: 300,
-                //     height: 400,
-                //     cropping: true,
-                //   }).then((image) => {
-                //     setProfilePic(image.path);
-                //     setPhotoUpdated(true);
-                //   })
-                // }
                 onPress={() => {
                   setShowPicker(true);
                 }}

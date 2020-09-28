@@ -7,6 +7,7 @@ import {
   SET_LOADED,
   SIGN_OUT,
 } from '../actions/authActions';
+import { PROFILE_UPDATED } from '../actions/infoActions';
 
 const initialState = {
   authLoaded: false,
@@ -89,6 +90,13 @@ const reducer = (state = initialState, action) => {
         isDoctor: false,
         authState: {},
         userData: {},
+      };
+    case PROFILE_UPDATED:
+      return {
+        ...state,
+        userData: {
+          ...action.payload.userData,
+        },
       };
     default:
       return state;

@@ -10,7 +10,7 @@ import defaultDict from '../helpers/defaultDict';
 import requestAPI from '../helpers/requestAPI';
 import mediaUploader from '../helpers/mediaUploader';
 
-import { PATIENT_DATA_LOADED } from '../actions/infoActions';
+import { PATIENT_DATA_LOADED, PROFILE_UPDATED } from '../actions/infoActions';
 
 const retrieveToken = (authProvider) =>
   authProvider.currentUser.getIdToken(true);
@@ -104,10 +104,11 @@ function* patientProfileEditSaga(action) {
     }
 
     const authToken = yield call(retrieveToken, auth);
+
     const { response, error } = yield call(
       mediaUploader,
       'PUT',
-      'http://192.168.0.103:3000/patient/updateProfile',
+      'https://teledermatology.herokuapp.com/patient/updateProfile',
       authToken,
       sendData,
     );
@@ -119,7 +120,7 @@ function* patientProfileEditSaga(action) {
     if (error) {
       yield call(rejectPromiseAction, action, error);
     } else if (response) {
-      // yield put({ type: AUTH_COMPLETE, payload: { ...response } });
+      yield put({ type: PROFILE_UPDATED, payload: { userData: response } });
       yield call(resolvePromiseAction, action, 'Profile Edited');
     }
   } catch (err) {

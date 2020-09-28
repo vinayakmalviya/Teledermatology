@@ -38,7 +38,7 @@ const registerStyles = () => () =>
 const profileStyles = () => () =>
   StyleSheet.create({
     subheading: {
-      marginBottom: 14,
+      marginTop: 8,
     },
     listspace: {
       marginTop: 16,

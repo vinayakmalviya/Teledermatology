@@ -36,7 +36,7 @@ const ProfileCard = ({ userData, isDoctor, onPress }) => {
       />
       <Divider />
       <View style={{ padding: 12 }}>
-        {isDoctor ? (
+        {isDoctor && (
           <Text>
             {translate('profile.doctorPersonalDetailLabel1')}:{' '}
             <Text style={{ ...theme.fonts.medium }}>
@@ -46,8 +46,6 @@ const ProfileCard = ({ userData, isDoctor, onPress }) => {
               {userData.availability.endTime}
             </Text>
           </Text>
-        ) : (
-          <Text>{translate('profile.patientPersonalDetailLabel1')}:</Text>
         )}
         <Text>
           {translate('profile.personalDetailLabel2')}:{' '}
