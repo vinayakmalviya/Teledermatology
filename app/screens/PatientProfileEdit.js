@@ -10,7 +10,13 @@ import { registerStyles } from './styles';
 import translate from '../locales/translate';
 import useSnackbar from '../hooks/useSnackbar';
 
-const PatientProfileEditScreen = ({ navigation, registerUser, userData }) => {
+import { patientProfileEditAction } from '../actions/infoActions';
+
+const PatientProfileEditScreen = ({
+  navigation,
+  patientProfileEdit,
+  userData,
+}) => {
   const styles = useMemo(registerStyles(), []);
   const { Snackbar, showSnackbar } = useSnackbar();
 
@@ -26,7 +32,7 @@ const PatientProfileEditScreen = ({ navigation, registerUser, userData }) => {
     <ScreenWrapper {...{ header }}>
       <View style={styles.container}>
         <ProfileEditForm
-          onSubmit={registerUser}
+          onSubmit={patientProfileEdit}
           onSubmitFail={showSnackbar}
           userData={userData}
         />
@@ -40,4 +46,11 @@ const mapStateToProps = (state) => ({
   userData: state.authReducer.userData,
 });
 
-export default connect(mapStateToProps)(PatientProfileEditScreen);
+const mapDispatchToProps = (dispatch) => ({
+  patientProfileEdit: (payload) => dispatch(patientProfileEditAction(payload)),
+});
+
+export default connect(
+  mapStateToProps,
+  mapDispatchToProps,
+)(PatientProfileEditScreen);

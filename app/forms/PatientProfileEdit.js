@@ -1,8 +1,9 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useState, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { View, ViewPropTypes } from 'react-native';
 import { FAB, useTheme, Avatar } from 'react-native-paper';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import ImagePicker from 'react-native-image-crop-picker';
 
 import { withFormik } from 'formik';
 import * as yup from 'yup';
@@ -14,9 +15,12 @@ import {
   ChippedTextInput,
   Subheading,
 } from '../components';
+import Caption from '../components/Typography/Caption';
+import BottomModal from '../components/BottomModal';
 
 import styles from './styles';
 import translate from '../locales/translate';
+import useFormSubmit from '../hooks/useFormSubmit';
 
 const today = new Date();
 const initialDate = new Date(1900, 0, 2);
@@ -35,11 +39,74 @@ const PatientProfileEditForm = ({
   onSubmitFail,
   userData,
 }) => {
-  const handleSubmit = useCallback(() => {
-    alert(JSON.stringify(values));
-  }, [values]);
-
   const theme = useTheme();
+  const [profilePic, setProfilePic] = useState(userData.profilePic);
+  const [photoUpdated, setPhotoUpdated] = useState(false);
+  const [showPicker, setShowPicker] = useState(false);
+  const [photo, setPhoto] = useState({});
+
+  const handleSubmit = useFormSubmit({
+    values: { photoUpdated, photo, updateData: values },
+    setSubmitting,
+    onSubmit,
+    onSubmitSuccess,
+    onSubmitFail,
+  });
+
+  const handlePicked = useCallback(
+    (media) => {
+      setShowPicker(false);
+      setProfilePic(media.path);
+      setPhoto({ uri: media.path, type: media.mime });
+      setPhotoUpdated(true);
+    },
+    [setShowPicker, setProfilePic, setPhotoUpdated],
+  );
+
+  const captureImage = useCallback(() => {
+    ImagePicker.openCamera({
+      // multiple: true,
+      compressImageQuality: 0.75,
+      mediaType: 'photo',
+      cropping: true,
+    })
+      .then((image) => {
+        handlePicked(image);
+      })
+      .catch(() => {});
+  }, [handlePicked]);
+
+  const selectFromGallery = useCallback(() => {
+    ImagePicker.openPicker({
+      // multiple: true,
+      compressImageQuality: 0.75,
+      mediaType: 'photo',
+    })
+      .then((image) => {
+        handlePicked(image);
+      })
+      .catch(() => {});
+  }, [handlePicked]);
+
+  const buttons = useMemo(
+    () => [
+      {
+        icon: 'camera',
+        label: 'Photo',
+        onPress: captureImage,
+        bgColor: '#D1E1FE',
+        color: '#5294FD',
+      },
+      {
+        icon: 'image',
+        label: 'Gallery',
+        onPress: selectFromGallery,
+        bgColor: '#DECCFF',
+        color: '#7E49FE',
+      },
+    ],
+    [captureImage, selectFromGallery],
+  );
 
   return (
     <>
@@ -51,7 +118,7 @@ const PatientProfileEditForm = ({
           <View style={styles.inputRow}>
             <View>
               <Avatar.Image
-                source={{ uri: userData.profilePic }}
+                source={{ uri: profilePic }}
                 size={96}
                 style={{ marginRight: 10 }}
               />
@@ -69,7 +136,19 @@ const PatientProfileEditForm = ({
                   <MaterialIcons size={16} color="white" name="edit" />
                 )}
                 theme={{ colors: { accent: theme.colors.primary } }}
-                onPress={() => alert(isSubmitting)}
+                // onPress={() =>
+                //   ImagePicker.openCamera({
+                //     width: 300,
+                //     height: 400,
+                //     cropping: true,
+                //   }).then((image) => {
+                //     setProfilePic(image.path);
+                //     setPhotoUpdated(true);
+                //   })
+                // }
+                onPress={() => {
+                  setShowPicker(true);
+                }}
               />
             </View>
             <TextInput
@@ -131,6 +210,28 @@ const PatientProfileEditForm = ({
         loading={isSubmitting}
         disabled={!isValid}
       />
+      <BottomModal
+        visible={showPicker}
+        onDismiss={() => {
+          setShowPicker(false);
+        }}>
+        <View style={pickerStyles.buttonsGroup}>
+          {buttons.map(({ icon, label, bgColor, color, onPress }) => (
+            <View key={icon} style={pickerStyles.buttonContainer}>
+              <FAB
+                icon={icon}
+                style={pickerStyles.button}
+                onPress={onPress}
+                theme={{ colors: { accent: bgColor } }}
+                color={color}
+              />
+              <Caption small style={{ ...styles.bottonLabel, color }}>
+                {label.toUpperCase()}
+              </Caption>
+            </View>
+          ))}
+        </View>
+      </BottomModal>
     </>
   );
 };
@@ -165,6 +266,26 @@ const initialValues = (props) => ({
   email: props.userData.email,
   diseases: props.userData.diseases,
 });
+
+const pickerStyles = {
+  buttonsGroup: {
+    margin: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  buttonContainer: {
+    margin: 8,
+    alignItems: 'center',
+    flexGrow: 1,
+  },
+  button: {
+    elevation: 0,
+  },
+  bottonLabel: {
+    margin: 0,
+  },
+};
 
 export default withFormik({
   displayName: 'PatientProfileEditForm',
