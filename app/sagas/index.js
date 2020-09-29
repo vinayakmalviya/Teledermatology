@@ -13,6 +13,7 @@ import {
   loadPatientDataSaga,
   loadDoctorDataSaga,
   patientProfileEditSaga,
+  doctorProfileEditSaga,
 } from './infoSagas';
 
 export default function* rootSaga() {
@@ -26,4 +27,5 @@ export default function* rootSaga() {
   yield takeEvery('LOAD_PATIENT_DATA.TRIGGER', loadPatientDataSaga);
   yield takeEvery('LOAD_DOCTOR_DATA.TRIGGER', loadDoctorDataSaga);
   yield takeEvery('PATIENT_PROFILE_EDIT.TRIGGER', patientProfileEditSaga);
+  yield takeEvery('DOCTOR_PROFILE_EDIT.TRIGGER', doctorProfileEditSaga);
 }

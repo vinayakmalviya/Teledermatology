@@ -10,3 +10,7 @@ export const PROFILE_UPDATED = 'PROFILE_UPDATED';
 export const patientProfileEditAction = createPromiseAction(
   'PATIENT_PROFILE_EDIT',
 );
+
+export const doctorProfileEditAction = createPromiseAction(
+  'DOCTOR_PROFILE_EDIT',
+);

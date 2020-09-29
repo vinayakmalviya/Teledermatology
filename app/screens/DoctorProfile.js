@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useCallback } from 'react';
-import { View, Image } from 'react-native';
+import { View, Image, Linking } from 'react-native';
 import { Divider, List } from 'react-native-paper';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { connect } from 'react-redux';
@@ -101,7 +101,12 @@ const DoctorProfile = ({ navigation, logOut }) => {
           <Caption style={styles.addressColor}>
             +91 6969420420, +91 4204206969
           </Caption>
-          <Button>{translate('profile.call')}</Button>
+          <Button
+            onPress={() => {
+              Linking.openURL(`tel:6969420420`);
+            }}>
+            {translate('profile.call')}
+          </Button>
         </View>
       </BottomModal>
     </ScreenWrapper>
