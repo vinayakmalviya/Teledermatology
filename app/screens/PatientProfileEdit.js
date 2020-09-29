@@ -34,6 +34,7 @@ const PatientProfileEditScreen = ({
         <ProfileEditForm
           onSubmit={patientProfileEdit}
           onSubmitFail={showSnackbar}
+          onSubmitSuccess={navigation.goBack}
           userData={userData}
         />
       </View>

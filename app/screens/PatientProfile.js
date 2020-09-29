@@ -46,14 +46,6 @@ const PatientProfile = ({ navigation, logOut }) => {
       </Subheading>
       <List.Item
         style={[styles.listspace, { marginTop: 4 }]}
-        title={translate('profile.optionChangeLanguage')}
-        right={() => (
-          <MaterialIcons name="language" size={24} color="#696969" />
-        )}
-      />
-      <Divider />
-      <List.Item
-        style={styles.listspace}
         title={translate('profile.optionContactUs')}
         right={() => <MaterialIcons name="call" size={24} color="#696969" />}
         onPress={() => setContactUs(true)}

@@ -49,7 +49,12 @@ const ProfileCard = ({ userData, isDoctor, onPress }) => {
         )}
         <Text>
           {translate('profile.personalDetailLabel2')}:{' '}
-          <Text style={{ ...theme.fonts.medium }}>{userData.phoneNumber}</Text>
+          <Text style={{ ...theme.fonts.medium }}>
+            +
+            {`${String(userData.phoneNumber).slice(0, 2)} ${String(
+              userData.phoneNumber,
+            ).slice(2, 12)}`}
+          </Text>
         </Text>
       </View>
     </Card>

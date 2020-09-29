@@ -286,8 +286,8 @@ const validation = yup.object().shape({
 
 const initialValues = ({ userData }) => ({
   name: userData.name,
-  startTime: moment(userData.availability.startTime, 'HH:mm').toDate(),
-  endTime: moment(userData.availability.endTime, 'HH:mm').toDate(),
+  startTime: moment(userData.availability.startTime, 'hh:mm A').toDate(),
+  endTime: moment(userData.availability.endTime, 'hh:mm A').toDate(),
   hospital: userData.hospital,
   type: userData.department,
   email: userData.email,

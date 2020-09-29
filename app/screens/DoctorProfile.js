@@ -43,19 +43,12 @@ const DoctorProfile = ({ navigation, logOut }) => {
         paddingBottom: 80,
       }}>
       <Subheading>{translate('profile.subtitle1')}</Subheading>
-      <View style={{ paddingVertical: 6 }}>
+      <View>
         <ProfileCard onPress={handlePress} />
       </View>
       <Subheading style={styles.subheading}>Options</Subheading>
       <List.Item
-        title={translate('profile.optionChangeLanguage')}
-        right={() => (
-          <MaterialIcons name="language" size={24} color="#696969" />
-        )}
-      />
-      <Divider />
-      <List.Item
-        style={styles.listspace}
+        style={[styles.listspace, { marginTop: 4 }]}
         title={translate('profile.optionContactUs')}
         right={() => <MaterialIcons name="call" size={24} color="#696969" />}
         onPress={() => setContactUs(true)}
