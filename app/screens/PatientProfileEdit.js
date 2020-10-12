@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import { View, ViewPropTypes } from 'react-native';
 import { FAB, useTheme, Avatar } from 'react-native-paper';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import ImagePicker from 'react-native-image-crop-picker';
 
 import { connect } from 'react-redux';
 import { withFormik } from 'formik';
@@ -16,15 +15,15 @@ import {
   DateTimePicker,
   ChippedTextInput,
   Subheading,
+  ProfilePicturePicker,
 } from '../components';
-import Caption from '../components/Typography/Caption';
-import BottomModal from '../components/BottomModal';
 
 import { registerStyles } from './styles';
 import styles from '../forms/styles';
 import translate from '../locales/translate';
 import useFormSubmit from '../hooks/useFormSubmit';
 import useSnackbar from '../hooks/useSnackbar';
+import usePickerDialog from '../hooks/usePickerDialog';
 
 import { patientProfileEditAction } from '../actions/infoActions';
 
@@ -45,7 +44,6 @@ const PatientProfileEdit = ({
 }) => {
   const theme = useTheme();
   const [photoUpdated, setPhotoUpdated] = useState(false);
-  const [showPicker, setShowPicker] = useState(false);
   const [photo, setPhoto] = useState({ uri: userData.profilePic });
 
   const { container: containerStyle } = useMemo(registerStyles(), []);
@@ -59,55 +57,16 @@ const PatientProfileEdit = ({
     onSubmitSuccess: navigation.goBack,
   });
 
-  const handlePicked = useCallback((media) => {
-    setShowPicker(false);
-    setPhoto({ uri: media.path, type: media.mime });
+  const handlePicked = useCallback((pickedPhoto) => {
+    setPhoto(pickedPhoto);
     setPhotoUpdated(true);
   }, []);
 
-  const captureImage = useCallback(() => {
-    ImagePicker.openCamera({
-      compressImageQuality: 0.75,
-      mediaType: 'photo',
-      cropping: true,
-    })
-      .then((image) => {
-        handlePicked(image);
-      })
-      .catch(() => {});
-  }, [handlePicked]);
-
-  const selectFromGallery = useCallback(() => {
-    ImagePicker.openPicker({
-      compressImageQuality: 0.75,
-      mediaType: 'photo',
-      cropping: true,
-    })
-      .then((image) => {
-        handlePicked(image);
-      })
-      .catch(() => {});
-  }, [handlePicked]);
-
-  const buttons = useMemo(
-    () => [
-      {
-        icon: 'camera',
-        label: 'Photo',
-        onPress: captureImage,
-        bgColor: '#D1E1FE',
-        color: '#5294FD',
-      },
-      {
-        icon: 'image',
-        label: 'Gallery',
-        onPress: selectFromGallery,
-        bgColor: '#DECCFF',
-        color: '#7E49FE',
-      },
-    ],
-    [captureImage, selectFromGallery],
-  );
+  const profilePicturePicker = usePickerDialog({
+    Picker: ProfilePicturePicker,
+    onError: showSnackbar,
+    onPicked: handlePicked,
+  });
 
   const header = useMemo(
     () => ({
@@ -180,9 +139,7 @@ const PatientProfileEdit = ({
                   <MaterialIcons size={16} color="white" name="edit" />
                 )}
                 theme={{ colors: { accent: theme.colors.primary } }}
-                onPress={() => {
-                  setShowPicker(true);
-                }}
+                onPress={profilePicturePicker.showDialog}
               />
             </View>
             <TextInput
@@ -236,51 +193,10 @@ const PatientProfileEdit = ({
           />
         </View>
       </ScreenWrapper>
+      {profilePicturePicker.dialog}
       <Snackbar />
-      <BottomModal
-        visible={showPicker}
-        onDismiss={() => {
-          setShowPicker(false);
-        }}>
-        <View style={pickerStyles.buttonsGroup}>
-          {buttons.map(({ icon, label, bgColor, color, onPress }) => (
-            <View key={icon} style={pickerStyles.buttonContainer}>
-              <FAB
-                icon={icon}
-                style={pickerStyles.button}
-                onPress={onPress}
-                theme={{ colors: { accent: bgColor } }}
-                color={color}
-              />
-              <Caption small style={{ ...styles.bottonLabel, color }}>
-                {label.toUpperCase()}
-              </Caption>
-            </View>
-          ))}
-        </View>
-      </BottomModal>
     </>
   );
-};
-
-const pickerStyles = {
-  buttonsGroup: {
-    margin: 8,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  buttonContainer: {
-    margin: 8,
-    alignItems: 'center',
-    flexGrow: 1,
-  },
-  button: {
-    elevation: 0,
-  },
-  bottonLabel: {
-    margin: 0,
-  },
 };
 
 PatientProfileEdit.propTypes = {

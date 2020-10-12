@@ -17,6 +17,7 @@ import AppointmentCard from './AppointmentCard';
 import ProfileCard from './ProfileCard';
 import BottomModal from './BottomModal';
 import DateRangePicker from './DateRangePicker';
+import ProfilePicturePicker from './ProfilePicturePicker';
 
 export {
   ScreenWrapper,
@@ -38,4 +39,5 @@ export {
   ProfileCard,
   BottomModal,
   DateRangePicker,
+  ProfilePicturePicker,
 };
