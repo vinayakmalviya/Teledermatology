@@ -1,6 +1,5 @@
 import React, { useMemo, useState, useCallback } from 'react';
 import { View, Image, Linking } from 'react-native';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { Divider, List } from 'react-native-paper';
 import { connect } from 'react-redux';
 
@@ -45,23 +44,20 @@ const PatientProfile = ({ navigation, logOut }) => {
         {translate('profile.subtitle2')}
       </Subheading>
       <List.Item
-        style={[styles.listspace, { marginTop: 4 }]}
         title={translate('profile.optionContactUs')}
-        right={() => <MaterialIcons name="call" size={24} color="#696969" />}
+        right={(props) => <List.Icon {...props} icon="phone" />}
         onPress={() => setContactUs(true)}
       />
       <Divider />
       <List.Item
-        style={styles.listspace}
         title={translate('profile.optionShare')}
-        right={() => <MaterialIcons name="share" size={24} color="#696969" />}
+        right={(props) => <List.Icon {...props} icon="share-variant" />}
       />
       <Divider />
       <List.Item
-        style={styles.listspace}
         title={translate('profile.optionLogOut')}
-        right={() => (
-          <MaterialIcons name="exit-to-app" size={24} color="#FF7364" />
+        right={(props) => (
+          <List.Icon {...props} icon="logout-variant" color="#FF7364" />
         )}
         onPress={logOut}
       />
