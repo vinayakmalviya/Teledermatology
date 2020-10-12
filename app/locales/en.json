@@ -50,7 +50,7 @@
     "formTitle2": "Edit Details",
     "nameLabel": "Name",
     "hospitalLabel": "Hospital",
-    "typeLabel": "Type",
+    "typeLabel": "Department",
     "emailLabel": "Email (optional)",
     "patientFormTitle": "Edit Details",
     "patientFormEmailLabel": "Email"
