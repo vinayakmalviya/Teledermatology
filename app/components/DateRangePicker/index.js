@@ -6,6 +6,7 @@ import {
   Text,
   TextInput,
   TouchableRipple,
+  Button,
   useTheme,
 } from 'react-native-paper';
 import Modal from 'react-native-modal';
@@ -30,15 +31,14 @@ export default function ({
 
   const handleOpen = useCallback(() => setShowPicker(true), []);
 
-  const handleCancel = useCallback(() => setShowPicker(false), []);
+  const handleClose = useCallback(() => setShowPicker(false), []);
 
-  const handleConfirm = useCallback(
-    (a, b) => {
+  const handleChange = useCallback(
+    ([from, to]) => {
       setTouched(true);
-      setValue(`${a} | ${b}`);
-      handleCancel();
+      setValue(`${from} | ${to}`);
     },
-    [handleCancel, setTouched, setValue],
+    [setTouched, setValue],
   );
 
   const renderInputText = useCallback(
@@ -88,9 +88,9 @@ export default function ({
           animationIn="fadeIn"
           animationOut="fadeOut"
           isVisible={showPicker}
-          onBackdropPress={handleCancel}
-          onBackButtonPress={handleCancel}
-          onModalHide={handleCancel}>
+          onBackdropPress={handleClose}
+          onBackButtonPress={handleClose}
+          onModalHide={handleClose}>
           <View
             style={{
               margin: 8,
@@ -104,13 +104,12 @@ export default function ({
                 moment(value.split('|')[0].trim()).format('YYYY-MM-DD'),
                 moment(value.split('|')[1].trim()).format('YYYY-MM-DD'),
               ]}
-              onSuccess={handleConfirm}
-              theme={{
-                markColor: theme.colors.primary,
-                markTextColor: 'white',
-              }}
+              onChange={handleChange}
               {...props}
             />
+            <Button style={{ marginTop: 8 }} onPress={handleClose}>
+              Done
+            </Button>
           </View>
         </Modal>
       </Portal>

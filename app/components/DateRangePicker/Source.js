@@ -1,128 +1,85 @@
-/* eslint-disable no-param-reassign */
-/* eslint-disable react/destructuring-assignment */
-import React, { Component } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
+import moment from 'moment';
 import { Calendar } from 'react-native-calendars';
+import { useTheme } from 'react-native-paper';
 
-const XDate = require('xdate');
+const getMarkers = (fromDate, toDate, colors) => {
+  const rangeStart = moment(fromDate, 'YYYY-MM-DD').startOf('day');
+  const rangeEnd = moment(toDate, 'YYYY-MM-DD').startOf('day');
+  if (rangeStart.isAfter(rangeEnd)) return {};
+  const currentDate = rangeStart.clone();
+  const markers = {};
 
-export default class DateRangePicker extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      isFromDatePicked: false,
-      isToDatePicked: false,
-      markedDates: {},
+  do {
+    markers[currentDate.format('YYYY-MM-DD')] = {
+      color: colors.primary,
+      textColor: '#ffffff',
+      ...(currentDate.isSame(rangeStart, 'day')
+        ? { startingDay: true, color: colors.primaryDark }
+        : null),
+      ...(currentDate.isSame(rangeEnd, 'day')
+        ? { endingDay: true, color: colors.primaryDark }
+        : null),
     };
-  }
+  } while (currentDate.add(1, 'days').diff(rangeEnd) <= 0);
 
-  componentDidMount() {
-    this.setupInitialRange();
-  }
-
-  onDayPress = (day) => {
-    if (
-      !this.state.isFromDatePicked ||
-      (this.state.isFromDatePicked && this.state.isToDatePicked)
-    ) {
-      this.setupStartMarker(day);
-    } else if (!this.state.isToDatePicked) {
-      const markedDates = { ...this.state.markedDates };
-      const [mMarkedDates, range] = this.setupMarkedDates(
-        this.state.fromDate,
-        day.dateString,
-        markedDates,
-      );
-      if (range >= 0) {
-        this.setState({
-          isFromDatePicked: true,
-          isToDatePicked: true,
-          markedDates: mMarkedDates,
-        });
-        this.props.onSuccess(this.state.fromDate, day.dateString);
-      } else {
-        this.setupStartMarker(day);
-      }
-    }
-  };
-
-  setupStartMarker = (day) => {
-    const markedDates = {
-      [day.dateString]: {
-        startingDay: true,
-        color: this.props.theme.markColor,
-        textColor: this.props.theme.markTextColor,
-      },
-    };
-    this.setState({
-      isFromDatePicked: true,
-      isToDatePicked: false,
-      fromDate: day.dateString,
-      markedDates,
-    });
-  };
-
-  setupMarkedDates = (fromDate, toDate, markedDates) => {
-    const mFromDate = new XDate(fromDate);
-    const mToDate = new XDate(toDate);
-    const range = mFromDate.diffDays(mToDate);
-    if (range >= 0) {
-      if (range === 0) {
-        markedDates = {
-          [toDate]: {
-            color: this.props.theme.markColor,
-            textColor: this.props.theme.markTextColor,
-          },
-        };
-      } else {
-        for (let i = 1; i <= range; i++) {
-          const tempDate = mFromDate.addDays(1).toString('yyyy-MM-dd');
-          if (i < range) {
-            markedDates[tempDate] = {
-              color: this.props.theme.markColor,
-              textColor: this.props.theme.markTextColor,
-            };
-          } else {
-            markedDates[tempDate] = {
-              endingDay: true,
-              color: this.props.theme.markColor,
-              textColor: this.props.theme.markTextColor,
-            };
-          }
-        }
-      }
-    }
-    return [markedDates, range];
-  };
-
-  setupInitialRange = () => {
-    if (!this.props.initialRange) return;
-    const [fromDate, toDate] = this.props.initialRange;
-    const markedDates = {
-      [fromDate]: {
-        startingDay: true,
-        color: this.props.theme.markColor,
-        textColor: this.props.theme.markTextColor,
-      },
-    };
-    const [mMarkedDates] = this.setupMarkedDates(fromDate, toDate, markedDates);
-    this.setState({ markedDates: mMarkedDates, fromDate });
-  };
-
-  render() {
-    return (
-      <Calendar
-        {...this.props}
-        markingType="period"
-        current={this.state.fromDate}
-        markedDates={this.state.markedDates}
-        onDayPress={(day) => {
-          this.onDayPress(day);
-        }}
-      />
-    );
-  }
-}
-
-DateRangePicker.defaultProps = {
-  theme: { markColor: '#00adf5', markTextColor: '#ffffff' },
+  return markers;
 };
+
+const DateRangePicker = ({ initialRange, onChange, ...props }) => {
+  const theme = useTheme();
+
+  const [{ markedDates, lastSelectedDate }, setState] = useState({
+    markedDates: getMarkers(initialRange[0], initialRange[1], theme.colors),
+    lastSelectedDate: initialRange[0],
+  });
+
+  const onDayPress = useCallback(
+    (day) => {
+      const newDate = day.dateString;
+      if (
+        moment(newDate, 'YYYY-MM-DD').isAfter(
+          moment(lastSelectedDate, 'YYYY-MM-DD'),
+        )
+      ) {
+        setState({
+          markedDates: getMarkers(lastSelectedDate, newDate, theme.colors),
+          lastSelectedDate: newDate,
+        });
+        onChange([lastSelectedDate, newDate]);
+      } else {
+        setState({
+          markedDates: getMarkers(newDate, lastSelectedDate, theme.colors),
+          lastSelectedDate: newDate,
+        });
+        onChange([newDate, lastSelectedDate]);
+      }
+    },
+    [lastSelectedDate, theme.colors, onChange],
+  );
+
+  return (
+    <Calendar
+      enableSwipeMonths
+      horizontal={true}
+      pagingEnabled={true}
+      markingType="period"
+      markedDates={markedDates}
+      current={lastSelectedDate}
+      onDayPress={onDayPress}
+      theme={{
+        'stylesheet.day.period': {
+          base: {
+            overflow: 'hidden',
+            height: 34,
+            alignItems: 'center',
+            width: 38,
+          },
+        },
+      }}
+      {...props}
+    />
+  );
+};
+
+export default DateRangePicker;
