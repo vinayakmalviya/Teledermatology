@@ -34,21 +34,32 @@ const ProfileCard = ({ userData, isDoctor, onPress }) => {
         )}
         {...{ title: userData.name, subtitle: userData.email }}
       />
+      {isDoctor && (
+        <>
+          <Divider />
+          <View style={{ padding: 12 }}>
+            <Text>{translate('profile.doctorAvailabilityLabel')}: </Text>
+            <Text>
+              {translate('profile.availabilityDatesLabel')}:{' '}
+              <Text style={{ ...theme.fonts.medium }}>
+                {`${moment(userData.availability.startDate).format('DD MMMM')}`}{' '}
+                - {`${moment(userData.availability.endDate).format('DD MMMM')}`}
+              </Text>
+            </Text>
+            <Text>
+              {translate('profile.availabilityTimeLabel')}:{' '}
+              <Text style={{ ...theme.fonts.medium }}>
+                {userData.availability.startTime} -{' '}
+                {userData.availability.endTime}
+              </Text>
+            </Text>
+          </View>
+        </>
+      )}
       <Divider />
       <View style={{ padding: 12 }}>
-        {isDoctor && (
-          <Text>
-            {translate('profile.doctorPersonalDetailLabel1')}:{' '}
-            <Text style={{ ...theme.fonts.medium }}>
-              {`${moment(userData.availability.startDate).format('DD MMM')}`} -{' '}
-              {`${moment(userData.availability.endDate).format('DD MMM')}`} |{' '}
-              {userData.availability.startTime} -{' '}
-              {userData.availability.endTime}
-            </Text>
-          </Text>
-        )}
         <Text>
-          {translate('profile.personalDetailLabel2')}:{' '}
+          {translate('profile.phoneNumberLabel')}:{' '}
           <Text style={{ ...theme.fonts.medium }}>
             +
             {`${String(userData.phoneNumber).slice(0, 2)} ${String(
