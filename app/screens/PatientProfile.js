@@ -61,7 +61,6 @@ const PatientProfile = ({ navigation, logOut }) => {
         )}
         onPress={logOut}
       />
-      <Divider />
       <BottomModal
         visible={contactUs}
         onDismiss={() => {
