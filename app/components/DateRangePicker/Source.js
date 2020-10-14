@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback } from 'react';
 import moment from 'moment';
 import { Calendar } from 'react-native-calendars';
 import { useTheme } from 'react-native-paper';
