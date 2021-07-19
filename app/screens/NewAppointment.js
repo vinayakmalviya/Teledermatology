@@ -44,7 +44,6 @@ const NewAppointmentScreen = ({
 
   const onSubmit = useCallback(
     (submittedValues) => {
-      alert(`Submitting:\n ${JSON.stringify(submittedValues)}`);
       return newAppointment && newAppointment(submittedValues);
     },
     [newAppointment],
@@ -54,7 +53,7 @@ const NewAppointmentScreen = ({
     values,
     setSubmitting,
     onSubmit,
-    // onSubmitSuccess: navigation.goBack,
+    onSubmitSuccess: navigation.goBack,
     onSubmitFail: showSnackbar,
   });
 

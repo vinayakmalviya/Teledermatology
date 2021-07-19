@@ -69,7 +69,9 @@ const ScreenWrapper = ({
             )}
             <Appbar.Content title={header.title} />
             {header.actions &&
-              header.actions.map((props) => <Appbar.Action {...props} />)}
+              header.actions.map((props) => (
+                <Appbar.Action key={props.icon} {...props} />
+              ))}
           </Appbar.Header>
         </View>
       )}

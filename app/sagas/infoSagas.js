@@ -7,7 +7,6 @@ import {
 import RNFetchBlob from 'rn-fetch-blob';
 
 import errorTypes from '../constants/errorTypes';
-import defaultDict from '../helpers/defaultDict';
 import requestAPI from '../helpers/requestAPI';
 import mediaUploader from '../helpers/mediaUploader';
 
@@ -339,7 +338,7 @@ function* newAppointmentSaga(action) {
 
     sendData.push({ name: 'patientID', data: patientID });
 
-    console.log(sendData);
+    console.log('Sending this data', sendData);
 
     const authToken = yield call(retrieveToken, auth);
 
