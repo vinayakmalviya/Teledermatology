@@ -24,7 +24,13 @@ export default (request, uri, authToken, data) =>
     data,
   )
     .then((res) => res.json())
-    .then((response) => ({ response, error: null }))
+    .then((response) => {
+      if (response.success) {
+        return { response, error: null };
+      } else {
+        return { response: null, error: response };
+      }
+    })
     .catch((err) => {
       const { status = {} } = err.response || {};
 

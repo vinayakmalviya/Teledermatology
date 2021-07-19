@@ -54,14 +54,14 @@ const HomeScreen = ({
         <FAB
           icon="plus"
           onPress={() => {
-            alert('Appointment');
+            navigation.navigate('NewAppointment');
           }}
           label="New Appointment"
           theme={{ colors: { accent: theme.colors.primary } }}
         />
       </View>
     ),
-    [theme.colors.primary],
+    [theme.colors.primary, navigation],
   );
 
   useEffect(() => {
@@ -100,13 +100,24 @@ const HomeScreen = ({
                 <Subheading>Upcoming Appointments</Subheading>
                 <View style={{ paddingVertical: 6 }}>
                   {appointments.map(({ _id, ...appointment }) => (
-                    <AppointmentCard {...{ key: _id, _id, ...appointment }} />
+                    <AppointmentCard
+                      {...{ key: _id, _id, ...appointment }}
+                      onPress={() => {
+                        navigation.navigate('ViewAppointment', { _id });
+                      }}
+                    />
                   ))}
                 </View>
               </>
             )}
             <Button compact onPress={() => alert('All Appointments')}>
               View All Appointments
+            </Button>
+            <Button compact onPress={() => navigation.navigate('HomeVideo')}>
+              Video call
+            </Button>
+            <Button compact onPress={() => navigation.navigate('HomeChat')}>
+              Chat
             </Button>
           </>
         )}
@@ -133,6 +144,9 @@ HomeScreen.propTypes = {
       time: PropTypes.string,
     }),
   ).isRequired,
+  navigation: PropTypes.shape({
+    navigate: PropTypes.func.isRequired,
+  }).isRequired,
 };
 
 const mapStateToProps = (state) => ({

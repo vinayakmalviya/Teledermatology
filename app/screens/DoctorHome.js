@@ -103,6 +103,9 @@ const HomeScreen = ({
                     <AppointmentCard
                       isDoctor
                       {...{ key: _id, _id, ...appointment }}
+                      onPress={() => {
+                        navigation.navigate('ViewAppointment', { _id });
+                      }}
                     />
                   ))}
                 </View>
@@ -110,6 +113,12 @@ const HomeScreen = ({
             )}
             <Button compact onPress={() => alert('All Appointments')}>
               View All Appointments
+            </Button>
+            <Button compact onPress={() => navigation.navigate('HomeVideo')}>
+              Video call
+            </Button>
+            <Button compact onPress={() => navigation.navigate('HomeChat')}>
+              Chat
             </Button>
           </>
         )}

@@ -10,6 +10,7 @@ import TextInput from './TextInput';
 import Picker from './Picker';
 import DateTimePicker from './DateTimePicker';
 import ChippedTextInput from './ChippedTextInput';
+import MediaUploaderInput from './MediaUploaderInput';
 import Chip from './Chip';
 import Appbar from './Appbar';
 import Loader from './Loader';
@@ -18,6 +19,9 @@ import ProfileCard from './ProfileCard';
 import BottomModal from './BottomModal';
 import DateRangePicker from './DateRangePicker';
 import ProfilePicturePicker from './ProfilePicturePicker';
+import ChatVideo from './ChatVideo';
+import ChatAudio from './ChatAudio';
+import MediaPickerDialog from './MediaPickerDialog';
 
 export {
   ScreenWrapper,
@@ -32,6 +36,7 @@ export {
   Picker,
   DateTimePicker,
   ChippedTextInput,
+  MediaUploaderInput,
   Chip,
   Appbar,
   Loader,
@@ -40,4 +45,7 @@ export {
   BottomModal,
   DateRangePicker,
   ProfilePicturePicker,
+  ChatVideo,
+  ChatAudio,
+  MediaPickerDialog,
 };
