@@ -1,6 +1,6 @@
 {
   "name": "Teledermatology",
-  "version": "0.0.1",
+  "version": "0.9.2",
   "private": true,
   "scripts": {
     "android": "cd android && gradlew clean && cd .. && react-native run-android",

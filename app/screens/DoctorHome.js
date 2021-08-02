@@ -114,12 +114,12 @@ const HomeScreen = ({
             <Button compact onPress={() => alert('All Appointments')}>
               View All Appointments
             </Button>
-            <Button compact onPress={() => navigation.navigate('HomeVideo')}>
+            {/* <Button compact onPress={() => navigation.navigate('HomeVideo')}>
               Video call
             </Button>
             <Button compact onPress={() => navigation.navigate('HomeChat')}>
               Chat
-            </Button>
+            </Button> */}
           </>
         )}
       </Loader>
